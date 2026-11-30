@@ -1,0 +1,207 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import Hero from "@/components/website/Hero";
+import FilmStrip from "@/components/website/FilmStrip";
+import CtaBand from "@/components/website/CtaBand";
+import { CATEGORIES, COUNTERS, MARQUEE, PORTFOLIO, STORIES, STUDIO } from "@/components/website/content";
+import { Counter, LetterHeading, Reveal, RevealImage } from "@/components/website/effects";
+import { display, eyebrow } from "@/components/website/theme";
+
+export default function HomePage() {
+  return (
+    <>
+      <Hero />
+      <Intro />
+      <Marquee />
+      <CategoryBands />
+      <Counters />
+      <StoriesTeaser />
+      <CtaBand />
+    </>
+  );
+}
+
+/* ---------------- intro ---------------- */
+function Intro() {
+  return (
+    <section className="relative overflow-hidden py-16 sm:py-24">
+      <div className="mx-auto grid max-w-[1400px] items-center gap-10 px-5 sm:px-10 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <Reveal>
+            <p className={`${eyebrow} text-[#ffd645]`}>Welcome to {STUDIO.name}</p>
+          </Reveal>
+          <LetterHeading
+            text="Wedding Photography & Cinematography"
+            className={`${display} mt-6 text-2xl leading-[1.5] text-white sm:text-4xl`}
+          />
+          <Reveal delay={0.3}>
+            <p className="mt-8 max-w-xl text-base leading-[2] tracking-wide text-white/55">
+              We are a team of photographers and filmmakers who believe the best pictures are the ones you feel. We stay quiet,
+              watch closely and capture your day as it truly happened — the laughter, the nerves and the little moments in between.
+            </p>
+          </Reveal>
+          <Reveal delay={0.45}>
+            <Link
+              href="/about"
+              className="group mt-10 inline-flex items-center gap-4 text-[11px] uppercase tracking-[0.4em] text-white transition-colors hover:text-[#ffd645]"
+            >
+              <span className="h-px w-12 bg-[#ffd645] transition-all duration-500 group-hover:w-20" />
+              More about us
+            </Link>
+          </Reveal>
+        </div>
+
+        <div className="relative -mx-5 h-[420px] sm:mx-0 sm:h-[560px]">
+          <RevealImage src={STORIES[0].image} alt="Wedding couple" className="absolute right-0 top-0 h-[80%] w-full sm:w-[72%]" />
+          <RevealImage
+            src={PORTFOLIO[0]}
+            alt="Bride portrait"
+            className="absolute bottom-0 left-0 h-[52%] w-[46%] border-[10px] border-[#141414]"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- marquee ---------------- */
+function Marquee() {
+  const items = [...MARQUEE, ...MARQUEE];
+  return (
+    <div className="overflow-hidden border-y border-white/10 bg-[#141414] py-5">
+      <div className="site-marquee flex w-max items-center gap-12 whitespace-nowrap">
+        {items.map((item, i) => (
+          <span key={i} className="flex items-center gap-12">
+            <span
+              className={`text-4xl font-light uppercase tracking-[0.25em] sm:text-6xl ${
+                i % 2 ? "text-white/85" : "text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.35)]"
+              }`}
+            >
+              {item}
+            </span>
+            <span className="text-2xl text-[#ffd645]">✦</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- what we do ----------------
+   The base site's home page is a run of category bands: a gold title over a
+   full-bleed strip of photos. Each one links through to its own page. */
+function CategoryBands() {
+  return (
+    <section className="overflow-hidden bg-[#141414] py-16 text-white sm:py-24">
+      <div className="mx-auto max-w-[1400px] px-5 text-center sm:px-10">
+        <Reveal>
+          <p className={`${eyebrow} text-[#ffd645]`}>What we do</p>
+        </Reveal>
+        <LetterHeading text="Our Services" className={`${display} mt-5 text-2xl text-white sm:text-4xl`} />
+        <Reveal delay={0.2}>
+          <p className="mx-auto mt-6 max-w-xl text-sm leading-[2] tracking-wide text-white/55">
+            From intimate ceremonies to grand celebrations, every story gets the same care.
+          </p>
+        </Reveal>
+      </div>
+
+      <div className="mt-14 sm:mt-20">
+        {CATEGORIES.map((category, i) => (
+          <div key={category.slug} className="pb-12 sm:pb-16">
+            <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
+              <div className="h-px w-full bg-white/10" />
+            </div>
+
+            <Reveal>
+              <Link href={`/portfolio/${category.slug}`} className="group block">
+                <h3 className="mt-10 px-5 text-center text-lg font-light uppercase tracking-[0.3em] text-[#ffd645] transition-opacity group-hover:opacity-80 sm:mt-12 sm:text-2xl">
+                  {category.title}
+                </h3>
+              </Link>
+              <p className="mx-auto mt-4 max-w-lg px-5 text-center text-[13px] leading-relaxed tracking-wide text-white/45">
+                {category.text}
+              </p>
+            </Reveal>
+
+            <div className="mt-8 sm:mt-10">
+              <FilmStrip images={category.strip} reverse={i % 2 === 1} />
+            </div>
+
+            <div className="mt-8 text-center">
+              <Link
+                href={`/portfolio/${category.slug}`}
+                className="group inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.35em] text-white/55 transition-colors hover:text-[#ffd645]"
+              >
+                View gallery <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- counters ---------------- */
+function Counters() {
+  return (
+    <section className="border-y border-white/10 bg-[#141414] py-14 sm:py-20">
+      <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-y-10 px-5 sm:px-10 lg:grid-cols-4">
+        {COUNTERS.map((c, i) => (
+          <Reveal key={c.label} delay={i * 0.12} className="relative flex h-32 items-center justify-center text-center">
+            <span className="absolute inset-0 flex items-center justify-center text-[90px] font-light leading-none text-[#ffd645]/20 sm:text-[120px]">
+              <Counter value={c.value} suffix={c.suffix} />
+            </span>
+            <span className="relative max-w-[10rem] text-[11px] font-light uppercase tracking-[0.35em] text-white/60">{c.label}</span>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- recent stories ---------------- */
+function StoriesTeaser() {
+  return (
+    <section className="bg-[#141414] py-16 text-white sm:py-24">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
+        <div className="text-center">
+          <Reveal>
+            <p className={`${eyebrow} text-[#ffd645]`}>Love stories</p>
+          </Reveal>
+          <LetterHeading text="Recent Weddings" className={`${display} mt-5 text-2xl text-white sm:text-4xl`} />
+        </div>
+
+        <div className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {STORIES.map((story, i) => (
+            <Reveal key={story.names} delay={(i % 4) * 0.1}>
+              <Link href="/stories" className="group block">
+                <div className="overflow-hidden">
+                  <RevealImage
+                    src={story.image}
+                    alt={story.names}
+                    className="aspect-[4/5] w-full"
+                    imgClassName="transition-transform duration-[1.6s] ease-out group-hover:scale-110"
+                  />
+                </div>
+                <p className={`${eyebrow} mt-5 text-white/40`}>{story.place}</p>
+                <h3 className="mt-3 text-base font-light uppercase tracking-[0.25em] text-white transition-colors group-hover:text-[#ffd645]">
+                  {story.names}
+                </h3>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+
+        <div className="mt-12 text-center">
+          <Link
+            href="/stories"
+            className="inline-flex items-center gap-3 border border-white/30 px-8 py-3.5 text-[10px] uppercase tracking-[0.35em] text-white transition-colors hover:border-[#ffd645] hover:text-[#ffd645]"
+          >
+            All stories
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
