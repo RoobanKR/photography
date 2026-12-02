@@ -21,7 +21,7 @@ export default function StoriesPage() {
       />
 
       <section className="bg-[#141414] py-16 sm:py-24">
-        <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-10">
           <div className="grid gap-x-10 gap-y-14 md:grid-cols-2">
             {STORIES.map((story, i) => (
               <Reveal key={story.names} delay={(i % 2) * 0.15}>
@@ -30,7 +30,7 @@ export default function StoriesPage() {
                     <RevealImage
                       src={story.image}
                       alt={story.names}
-                      className="aspect-square w-full"
+                      className="aspect-[4/3] w-full"
                       imgClassName="transition-transform duration-[1.6s] ease-out group-hover:scale-110"
                     />
                   </div>

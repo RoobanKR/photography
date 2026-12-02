@@ -3,9 +3,10 @@ import { ArrowRight } from "lucide-react";
 import Hero from "@/components/website/Hero";
 import FilmStrip from "@/components/website/FilmStrip";
 import CtaBand from "@/components/website/CtaBand";
-import { CATEGORIES, COUNTERS, MARQUEE, PORTFOLIO, STORIES, STUDIO } from "@/components/website/content";
+import ReviewCard from "@/components/website/ReviewCard";
+import { CATEGORIES, COUNTERS, GOOGLE_REVIEW_URL, MARQUEE, PORTFOLIO, REVIEWS, STORIES, STUDIO } from "@/components/website/content";
 import { Counter, LetterHeading, Reveal, RevealImage } from "@/components/website/effects";
-import { display, eyebrow } from "@/components/website/theme";
+import { display, eyebrow, goldButton, outlineButton } from "@/components/website/theme";
 
 export default function HomePage() {
   return (
@@ -16,6 +17,7 @@ export default function HomePage() {
       <CategoryBands />
       <Counters />
       <StoriesTeaser />
+      <ReviewsTeaser />
       <CtaBand />
     </>
   );
@@ -155,6 +157,49 @@ function Counters() {
             <span className="relative max-w-[10rem] text-[11px] font-light uppercase tracking-[0.35em] text-white/60">{c.label}</span>
           </Reveal>
         ))}
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- reviews ----------------
+   A row that drifts sideways on its own, like the photo strips above it, and
+   stops when the pointer is on it so a quote can be read. /reviews has them all. */
+function ReviewsTeaser() {
+  // Half the track must be wider than the screen for the loop to be seamless, so
+  // the reviews are repeated before the track is doubled — same trick as FilmStrip.
+  const half = [...REVIEWS, ...REVIEWS];
+  const track = [...half, ...half];
+
+  return (
+    <section className="border-t border-white/10 bg-[#141414] py-16 text-white sm:py-24">
+      <div className="mx-auto max-w-[1400px] px-5 text-center sm:px-10">
+        <Reveal>
+          <p className={`${eyebrow} text-[#ffd645]`}>Kind words</p>
+        </Reveal>
+        <LetterHeading text="What Families Say" className={`${display} mt-5 text-2xl text-white sm:text-4xl`} />
+      </div>
+
+      {/* Full-bleed, so cards run off both edges rather than stopping at the gutter */}
+      <div className="mt-12 overflow-hidden">
+        {/* Reuses the photo strips' drift: same keyframes, hover-pause and
+            reduced-motion handling, just run a little quicker. */}
+        <div className="site-strip flex w-max items-stretch gap-5" style={{ animationDuration: "55s" }}>
+          {track.map((review, i) => (
+            <div key={i} className="w-[260px] shrink-0 sm:w-[300px]" aria-hidden={i >= REVIEWS.length}>
+              <ReviewCard review={review} />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-12 flex flex-col items-center justify-center gap-4 px-5 sm:flex-row">
+        <Link href="/reviews" className={outlineButton}>
+          All reviews
+        </Link>
+        <a href={GOOGLE_REVIEW_URL} target="_blank" rel="noreferrer noopener" className={goldButton}>
+          Write a review
+        </a>
       </div>
     </section>
   );

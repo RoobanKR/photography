@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/website/PageHeader";
 import CtaBand from "@/components/website/CtaBand";
-import { PARALLAX_BACKDROP, PLANS } from "@/components/website/content";
+import { PLANS, PLANS_BACKDROP, PLANS_CREW } from "@/components/website/content";
 import { Reveal } from "@/components/website/effects";
 
 export const metadata: Metadata = {
   title: "Pricing plans",
-  description: "Three coverage packages, from single-day to a full wedding story.",
+  description: "Two coverage packages, from single-day cover to a full wedding and reception.",
 };
 
 export default function PlansPage() {
@@ -17,17 +17,30 @@ export default function PlansPage() {
         eyebrow="Packages"
         title="Pricing Plans"
         intro="Choose the package that fits your story. Every quote is customised once we know your dates, venues and the events you need covered."
-        backdrop={PARALLAX_BACKDROP}
+        backdrop={PLANS_BACKDROP}
       />
 
-      <section className="bg-[#141414] py-16 text-white sm:py-24">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-10">
-          <div className="grid items-center gap-8 md:grid-cols-3">
+      <section className="relative overflow-hidden bg-[#141414] py-16 text-white sm:py-24">
+        {/* The crew at work, behind the cards: cameraman and couple on the left, the
+            light man on the right. Dimmed hard, with the seam between the two halves
+            faded out, so the package cards stay the thing you read. */}
+        <div aria-hidden className="absolute inset-0 grid grid-cols-1 sm:grid-cols-2">
+          <img src={PLANS_CREW.left} alt="" className="h-full w-full object-cover opacity-30" />
+          {/* A left/right split makes no sense once the cards stack, so phones get the one frame. */}
+          <img src={PLANS_CREW.right} alt="" className="hidden h-full w-full object-cover opacity-30 sm:block" />
+        </div>
+        {/* Flat veil, not a left-to-right gradient: the two crew members sit mid-half,
+            exactly where a horizontal gradient would darken them most. */}
+        <div aria-hidden className="absolute inset-0 bg-[#141414]/60" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[#141414] via-transparent to-[#141414]" />
+
+        <div className="relative mx-auto max-w-[1200px] px-5 sm:px-10">
+          <div className="mx-auto grid max-w-[820px] items-center gap-8 md:grid-cols-2">
             {PLANS.map((plan, i) => (
               <Reveal key={plan.name} delay={i * 0.15}>
                 <div
-                  className={`relative border px-8 py-12 text-center ${
-                    plan.featured ? "border-[#ffd645]/70 bg-white/[0.04] md:py-16" : "border-white/12"
+                  className={`relative border px-8 py-12 text-center backdrop-blur-sm ${
+                    plan.featured ? "border-[#ffd645]/70 bg-[#141414]/80 md:py-16" : "border-white/12 bg-[#141414]/70"
                   }`}
                 >
                   {plan.featured && (

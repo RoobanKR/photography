@@ -36,7 +36,7 @@ const josefin = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "KR5 — Studio",
+  title: "Moments Capturing Photography — Studio",
   description: "Photography studio management and client galleries",
 };
 

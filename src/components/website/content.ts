@@ -7,11 +7,13 @@ const unsplash = (id: string, w = 1600) =>
   `https://images.unsplash.com/photo-${id}?q=80&w=${w}&auto=format&fit=crop`;
 
 export const STUDIO = {
-  name: "KR5",
-  tagline: "Photography & Films",
-  phone: "+91 88385 15246",
-  whatsapp: "918838515246", // country code + number, no spaces
-  email: "hello@kr5studio.com",
+  name: "Moments Capturing Photography",
+  // Short form for tight spots: the studio sidebar and the login wordmark.
+  short: "Moments Capturing",
+  tagline: "Weddings & Films",
+  phone: "+91 79049 87386",
+  whatsapp: "917904987386", // country code + number, no spaces
+  email: "hello@momentscapturing.com",
   location: "Available across India",
   instagram: "https://instagram.com/",
   youtube: "https://youtube.com/",
@@ -29,6 +31,7 @@ export const SITE_NAV: NavItem[] = [
     label: "Portfolio",
     children: [
       { href: "/portfolio/wedding", label: "Wedding" },
+      { href: "/portfolio/couples", label: "Couple Shoots" },
       { href: "/portfolio/films", label: "Candid & Films" },
       { href: "/portfolio/corporate", label: "Corporate" },
       { href: "/portfolio/commercial", label: "Commercial" },
@@ -37,15 +40,27 @@ export const SITE_NAV: NavItem[] = [
     ],
   },
   { href: "/stories", label: "Stories" },
+  { href: "/reviews", label: "Reviews" },
   { href: "/plans", label: "Plans" },
   { href: "/about", label: "About" },
   { href: "/book", label: "Book Now" },
 ];
 
+/* One slide per service the studio shoots, in the order they appear on the hero.
+   All seven are Unsplash stock standing in for the studio's own work — swap the
+   ids for real photos. Pick landscape frames with the subject near the centre:
+   the hero is full-bleed `object-cover`, so a tall photo loses its top and bottom.
+
+   `kicker` is the small spaced line above the title. It names what this slide
+   covers, so keep it short — it sits on one line on a phone at about 35 characters. */
 export const HERO_SLIDES = [
-  { image: unsplash("1741201864879-c5e7f81c98b0", 2400), title: "Timeless", subtitle: "Where every glance becomes a memory" },
-  { image: unsplash("1587271636175-90d58cdad458", 2400), title: "Candid", subtitle: "Weddings told the way they felt" },
-  { image: unsplash("1630526720753-aa4e71acf67d", 2400), title: "Yours", subtitle: "Stories you will return to for a lifetime" },
+  { image: unsplash("1741201864879-c5e7f81c98b0", 2400), title: "Weddings", kicker: "Traditional · Candid · Drone", subtitle: "Where every glance becomes a memory" },
+  { image: unsplash("1587271636175-90d58cdad458", 2400), title: "Candid & Cinematic", kicker: "Wedding films · Highlights · Reels", subtitle: "Weddings told the way they felt" },
+  { image: unsplash("1582688638604-5f3e9b626fb5", 2400), title: "Baby Shower", kicker: "Valaikappu · Seemantham", subtitle: "Blessings for the newest arrival" },
+  { image: unsplash("1725659096653-0dd2bac2ef26", 2400), title: "Age Attainment", kicker: "Half saree · Manjal neerattu", subtitle: "A family milestone, dressed in silk and flowers" },
+  { image: unsplash("1730130596425-197566414dc4", 2400), title: "Baby & Birthday", kicker: "Newborn · Naming day · Birthday", subtitle: "First smiles, first steps, first candles" },
+  { image: unsplash("1540575467063-178a50c2df87", 2400), title: "Corporate", kicker: "Conferences · Launches · Portraits", subtitle: "Conferences, launches and the people behind them" },
+  { image: unsplash("1545242640-7c9e9cc07d23", 2400), title: "Commercial", kicker: "Products · Brand films · Reels", subtitle: "Products and brand films made for every screen" },
 ];
 
 export const STORIES = [
@@ -58,8 +73,8 @@ export const STORIES = [
 // Shown as big faded numbers that count up. Replace with the studio's real figures.
 export const COUNTERS = [
   { value: 8, suffix: "+", label: "Years of experience" },
-  { value: 350, suffix: "+", label: "Events captured" },
-  { value: 40, suffix: "", label: "Destination weddings" },
+  { value: 280, suffix: "+", label: "Events captured" },
+  { value: 30, suffix: "+", label: "Collaborations" },
   { value: 1, suffix: "M+", label: "Photos delivered" },
 ];
 
@@ -78,6 +93,17 @@ export const PORTFOLIO = [
 
 export const PARALLAX_BACKDROP = unsplash("1773745060497-4cc1df774c72", 2400);
 export const CONTACT_BACKDROP = unsplash("1745573673416-66e829644ae9", 2400);
+// Sits at 20% opacity behind the /plans title — a photographer at work covering a wedding.
+export const PLANS_BACKDROP = unsplash("1629756048377-09540f52caa1", 2400);
+// The split backdrop behind the package cards: the crew at work. Left is a cameraman
+// filming a couple, right is the light man. Both run heavily dimmed, so pick frames
+// with a clear subject rather than fine detail.
+export const REVIEWS_BACKDROP = unsplash("1589463349208-95817c91f971", 2400);
+
+export const PLANS_CREW = {
+  left: unsplash("1766224242540-836020f0c64e", 1600),
+  right: unsplash("1601228552459-f648744df0d4", 1600),
+};
 
 /* ---------------- Portfolio categories ----------------
    One entry per page under /portfolio. `strip` feeds the drifting strip on the
@@ -119,6 +145,33 @@ export const CATEGORIES: Category[] = [
       unsplash("1769500809146-953b80aaa98e", 900),
       unsplash("1505932794465-147d1f1b2c97", 900),
       unsplash("1756190564669-215843660e93", 900),
+    ],
+  },
+  {
+    slug: "couples",
+    title: "Couple Shoots — Pre & Post Wedding",
+    short: "Couple Shoots",
+    text: "Pre-wedding and post-wedding shoots, engagements and save-the-dates.",
+    intro:
+      "A couple shoot is the one time the two of you are not sharing the day with three hundred guests. We pick a location and an hour of good light, keep the crew small, and let you walk and talk and sit about until the pictures stop looking like poses. Pre-wedding for the invitation and the save-the-date, post-wedding when you want the outfits again without the schedule.",
+    cover: unsplash("1767333586238-5fe2e8e62b0e", 1600),
+    strip: [
+      unsplash("1767333586238-5fe2e8e62b0e", 900),
+      unsplash("1735052709798-2abcc8c0d6e1", 900),
+      unsplash("1743685102554-ef8e4eb11415", 900),
+      unsplash("1774814319845-2d056f2aa9fb", 900),
+      unsplash("1720105761843-18bf89dbb570", 900),
+    ],
+    gallery: [
+      unsplash("1767333586238-5fe2e8e62b0e", 900),
+      unsplash("1735052709798-2abcc8c0d6e1", 900),
+      unsplash("1743685102554-ef8e4eb11415", 900),
+      unsplash("1774814319845-2d056f2aa9fb", 900),
+      unsplash("1720105761843-18bf89dbb570", 900),
+      unsplash("1614662002283-540ccac5b0f9", 900),
+      unsplash("1715285977818-7bf580da7eeb", 900),
+      unsplash("1791138689700-972909ff64b6", 900),
+      unsplash("1715285977515-6189c899f181", 900),
     ],
   },
   {
@@ -275,12 +328,80 @@ export const SERVICES = CATEGORIES.map((c) => ({
 export const PLANS = [
   { name: "Standard", text: "Single-day coverage", features: ["1 photographer", "Candid & traditional photos", "Online gallery with QR", "Edited photos in 3 weeks"] },
   { name: "Premium", text: "Wedding + reception", features: ["2 photographers + 1 filmmaker", "Highlight film", "Online gallery with face search", "Premium photo album"], featured: true },
-  { name: "Luxury", text: "Full wedding story", features: ["Full team across all events", "Pre-wedding shoot", "Cinematic wedding film", "Two premium albums"] },
+];
+
+/* ---------------- Reviews ----------------
+   WARNING: every review below is SAMPLE TEXT written as a placeholder, the same
+   way the Stories couple names and the counters are. None of it came from a real
+   client. Replace all of them with genuine reviews before this site goes live —
+   publishing invented reviews as real ones misleads people booking a wedding.
+
+   The button on /reviews sends people to GOOGLE_REVIEW_URL to leave a new one. */
+
+// Where the "Write a review" button goes: the studio's own Google listing. The
+// trailing !9m1!1b1 opens it on the Reviews tab, where Google's own "Write a
+// review" button sits. The ?entry=ttu&g_ep=... params Maps appends to a copied
+// link are per-session tracking and go stale, so they are left off here.
+export const GOOGLE_REVIEW_URL =
+  "https://www.google.com/maps/place/Moments+Capturing+photography/@11.0074278,76.9924933,14z/data=!4m12!1m2!2m1!1sMoments+Capturing+Photography!3m8!1s0x3ba85739ec147a9b:0x733645f9561a9241!8m2!3d11.0074278!4d77.0285422!9m1!1b1!15sCh1Nb21lbnRzIENhcHR1cmluZyBQaG90b2dyYXBoeVofIh1tb21lbnRzIGNhcHR1cmluZyBwaG90b2dyYXBoeZIBFHdlZGRpbmdfcGhvdG9ncmFwaGVy4AEA!16s%2Fg%2F11sh73tbd5";
+
+export type Review = { name: string; event: string; rating: number; text: string };
+
+export const REVIEWS: Review[] = [
+  {
+    name: "Anu & Karthik",
+    event: "Wedding · Madurai",
+    rating: 5,
+    text: "We barely noticed them on the day. Then the album arrived and every single thing we were afraid of forgetting was in it. My mother cried twice.",
+  },
+  {
+    name: "Divya & Rahul",
+    event: "Pre-wedding · Ooty",
+    rating: 5,
+    text: "They drove up a day early just to look at the light. That tells you everything. The photos look like a film, not a shoot.",
+  },
+  {
+    name: "Meera & Arun",
+    event: "Wedding · Chennai",
+    rating: 5,
+    text: "The QR gallery was the best part for our families. My uncle in Dubai was looking at the muhurtham photos the same night.",
+  },
+  {
+    name: "Kavya & Vikram",
+    event: "Reception · Coimbatore",
+    rating: 5,
+    text: "Three hundred guests, and they still came back with a photo of my grandmother dancing. I do not know how they saw it.",
+  },
+  {
+    name: "Priya S.",
+    event: "Baby shower · Trichy",
+    rating: 5,
+    text: "A small function, but they treated it like a wedding. Gentle with the elders, quick with the children, and done before we noticed.",
+  },
+  {
+    name: "Harish R.",
+    event: "Corporate · Chennai",
+    rating: 4,
+    text: "Professional crew. Arrived with a run sheet, stayed out of the programme, files came back in four days. I would have liked a few more wide shots of the hall.",
+  },
+  {
+    name: "Lakshmi & Suresh",
+    event: "Wedding · Madurai",
+    rating: 5,
+    text: "We booked them after seeing a friend's album. Two years later someone booked them after seeing ours. That is the whole review.",
+  },
+  {
+    name: "Nandhini M.",
+    event: "Age attainment · Salem",
+    rating: 5,
+    text: "My daughter is shy and they had her laughing within ten minutes. Those portraits are the best pictures we have of her.",
+  },
 ];
 
 export const MARQUEE = ["Weddings", "Pre-wedding", "Engagements", "Receptions", "Maternity", "Baby showers", "Birthdays", "Portraits"];
 
-// The three selling points of the online-gallery delivery, shown on /about.
+// The three selling points of the online-gallery delivery. The /about section that
+// showed these was removed — kept here so the copy is on hand if it comes back.
 export const GALLERY_FEATURES = [
   { icon: "qr", title: "Scan at the venue", text: "Guests scan a QR code and your gallery opens on their phone." },
   { icon: "face", title: "Find your own photos", text: "One selfie, and the gallery shows every photo you appear in." },

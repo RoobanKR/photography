@@ -217,9 +217,9 @@ export default function GuestGalleryPage() {
         }`}
       >
         <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-4 px-4 sm:px-8">
-          <Link href="/" className="flex shrink-0 flex-col leading-none">
-            <span className={`font-serif text-2xl tracking-[0.25em] transition-colors ${scrolled ? "text-[#b8935a]" : "text-white"}`}>{STUDIO.name}</span>
-            <span className={`mt-1 text-[7px] uppercase tracking-[0.45em] transition-colors ${scrolled ? "text-stone-500" : "text-white/70"}`}>
+          <Link href="/" className="flex max-w-[11rem] flex-col leading-none sm:max-w-none">
+            <span className={`font-serif text-sm leading-[1.35] tracking-[0.16em] transition-colors sm:text-lg sm:tracking-[0.2em] ${scrolled ? "text-[#b8935a]" : "text-white"}`}>{STUDIO.name}</span>
+            <span className={`mt-1 text-[7px] uppercase tracking-[0.35em] transition-colors sm:tracking-[0.45em] ${scrolled ? "text-stone-500" : "text-white/70"}`}>
               {STUDIO.tagline}
             </span>
           </Link>
@@ -450,8 +450,8 @@ export default function GuestGalleryPage() {
       </main>
 
       <footer className="border-t border-stone-200 bg-white py-10 text-center">
-        <Link href="/" className="font-serif text-3xl tracking-[0.3em] text-[#b8935a]">{STUDIO.name}</Link>
-        <p className="mt-2 text-[9px] uppercase tracking-[0.45em] text-stone-400">{STUDIO.tagline}</p>
+        <Link href="/" className="mx-auto block max-w-[16rem] font-serif text-xl leading-[1.4] tracking-[0.18em] text-[#b8935a] sm:max-w-none sm:text-2xl sm:tracking-[0.22em]">{STUDIO.name}</Link>
+        <p className="mt-3 text-[9px] uppercase tracking-[0.35em] text-stone-400 sm:tracking-[0.45em]">{STUDIO.tagline}</p>
         <p className="mt-4 text-xs text-stone-400">Photos are for personal use. Please credit {STUDIO.name} when sharing.</p>
       </footer>
 
@@ -912,8 +912,8 @@ function FinderModal({
 function FullScreenMessage({ title, text, action, loading = false }: { title: string; text?: string; action?: React.ReactNode; loading?: boolean }) {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-[#141210] px-6 text-center text-white">
-      <Link href="/" className="font-serif text-4xl tracking-[0.3em] text-[#d6b26e]">{STUDIO.name}</Link>
-      <p className="mt-2 text-[9px] uppercase tracking-[0.5em] text-white/40">{STUDIO.tagline}</p>
+      <Link href="/" className="block max-w-[18rem] font-serif text-2xl leading-[1.4] tracking-[0.18em] text-[#d6b26e] sm:max-w-none sm:text-3xl sm:tracking-[0.22em]">{STUDIO.name}</Link>
+      <p className="mt-3 text-[9px] uppercase tracking-[0.4em] text-white/40 sm:tracking-[0.5em]">{STUDIO.tagline}</p>
       {loading ? (
         <div className="mt-10 h-px w-40 overflow-hidden bg-white/10">
           <motion.div className="h-full w-1/2 bg-[#d6b26e]" animate={{ x: ["-100%", "200%"] }} transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }} />

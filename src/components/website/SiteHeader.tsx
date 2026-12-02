@@ -35,7 +35,6 @@ export default function SiteHeader() {
     };
   }, [menuOpen]);
 
-  const studioLink = signedIn ? "/dashboard" : "/login";
 
   return (
     <>
@@ -47,9 +46,11 @@ export default function SiteHeader() {
         <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
           {/* --- top row: wordmark, socials, mobile menu button --- */}
           <div className={`flex items-center justify-between transition-all duration-500 ${scrolled ? "py-3" : "py-4 lg:py-6"}`}>
-            <Link href="/" className="flex flex-col leading-none">
-              <span className="text-2xl font-light tracking-[0.3em] text-[#deb7a6] sm:text-3xl">{STUDIO.name}</span>
-              <span className="mt-1 text-[8px] uppercase tracking-[0.5em] text-white/50">{STUDIO.tagline}</span>
+            <Link href="/" className="flex max-w-[13rem] flex-col leading-none sm:max-w-none">
+              <span className="text-sm font-light leading-[1.35] tracking-[0.18em] text-[#deb7a6] sm:text-xl sm:tracking-[0.2em] lg:text-2xl">
+                {STUDIO.name}
+              </span>
+              <span className="mt-1.5 text-[8px] uppercase tracking-[0.4em] text-white/50 sm:tracking-[0.5em]">{STUDIO.tagline}</span>
             </Link>
 
             <div className="hidden items-center gap-4 lg:flex">
@@ -59,12 +60,15 @@ export default function SiteHeader() {
               <HeaderSocial href={STUDIO.youtube} label="YouTube">
                 <Youtube className="h-3.5 w-3.5" />
               </HeaderSocial>
-              <Link
-                href={studioLink}
-                className="ml-2 text-[10px] uppercase tracking-[0.3em] text-white/60 transition-colors hover:text-[#ffd645]"
-              >
-                {signedIn ? "Studio" : "Login"}
-              </Link>
+              {/* Only for signed-in staff — visitors never see a login link */}
+              {signedIn && (
+                <Link
+                  href="/dashboard"
+                  className="ml-2 text-[10px] uppercase tracking-[0.3em] text-white/60 transition-colors hover:text-[#ffd645]"
+                >
+                  Studio
+                </Link>
+              )}
             </div>
 
             <button
@@ -88,7 +92,7 @@ export default function SiteHeader() {
         </div>
       </header>
 
-      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} pathname={pathname} studioLink={studioLink} signedIn={signedIn} />
+      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} pathname={pathname} signedIn={signedIn} />
     </>
   );
 }
@@ -166,13 +170,11 @@ function MobileMenu({
   open,
   onClose,
   pathname,
-  studioLink,
   signedIn,
 }: {
   open: boolean;
   onClose: () => void;
   pathname: string;
-  studioLink: string;
   signedIn: boolean;
 }) {
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -189,7 +191,7 @@ function MobileMenu({
         >
           <div className="mx-auto max-w-[700px] px-5 py-6 sm:px-10">
             <div className="flex items-center justify-between">
-              <span className="text-2xl font-light tracking-[0.3em] text-[#deb7a6]">{STUDIO.name}</span>
+              <span className="max-w-[12rem] text-base font-light leading-[1.35] tracking-[0.18em] text-[#deb7a6]">{STUDIO.name}</span>
               <button onClick={onClose} className="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-white/70 hover:text-white">
                 Close <X className="h-5 w-5" />
               </button>
@@ -267,9 +269,11 @@ function MobileMenu({
               <a href={`mailto:${STUDIO.email}`} className="block text-lg tracking-[0.15em] hover:text-[#ffd645]">
                 {STUDIO.email}
               </a>
-              <Link href={studioLink} onClick={onClose} className="inline-block text-[11px] uppercase tracking-[0.3em] text-[#ffd645]">
-                {signedIn ? "Open studio" : "Studio login"}
-              </Link>
+              {signedIn && (
+                <Link href="/dashboard" onClick={onClose} className="inline-block text-[11px] uppercase tracking-[0.3em] text-[#ffd645]">
+                  Open studio
+                </Link>
+              )}
             </div>
           </div>
         </motion.div>

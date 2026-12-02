@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import axios from "axios";
 import { API_URL, getToken, saveSession } from "@/lib/api";
+import { STUDIO } from "@/components/website/content";
 import { useRouter } from "next/navigation";
 
 // --- Configuration: Infinite Scrolling Images ---
@@ -172,7 +173,9 @@ export default function LoginPage() {
                   <div className="bg-gold-500 dark:bg-gold-300 text-white dark:text-ink-950 p-2 rounded-lg shadow-lg">
                     <Aperture className="h-6 w-6" />
                   </div>
-                  <span className="font-serif text-2xl tracking-[0.2em] text-ink-900 dark:text-gold-300">KR5</span>
+                  <span className="font-serif text-xl leading-tight tracking-[0.12em] text-ink-900 dark:text-gold-300 sm:text-2xl">
+                    {STUDIO.short}
+                  </span>
                 </Link>
 
                 <button 
@@ -218,7 +221,7 @@ export default function LoginPage() {
                       id="email"
                       name="email"
                       type="email"
-                      placeholder="you@kr5.com"
+                      placeholder="you@momentscapturing.com"
                       value={formData.email}
                       onChange={handleInputChange}
                       className="bg-stone-50 dark:bg-ink-900/50 border-stone-200 dark:border-ink-800 focus-visible:ring-gold-400 text-ink-900 dark:text-white h-12 rounded-lg transition-all hover:bg-stone-100 dark:hover:bg-ink-900 placeholder:text-stone-400 dark:placeholder:text-stone-600"
@@ -357,7 +360,7 @@ export default function LoginPage() {
           {/* Content Overlay on Right Side */}
           <div className="absolute bottom-12 right-12 z-20 text-right max-w-md pointer-events-none select-none">
             <p className="text-ink-900/80 dark:text-white/80 text-xl font-light italic leading-relaxed">
-              &quot;KR5 transformed how I deliver galleries to my clients. It&apos;s simply beautiful.&quot;
+              &quot;{STUDIO.short} transformed how I deliver galleries to my clients. It&apos;s simply beautiful.&quot;
             </p>
             <p className="text-gold-500 dark:text-gold-300 mt-4 font-medium tracking-wide">— Sarah J., Wedding Photographer</p>
           </div>

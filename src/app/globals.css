@@ -48,7 +48,7 @@
   --radius-4xl: calc(var(--radius) + 16px);
 }
 
-/* ---------- KR5 studio palette: the public website's cream, gold and warm ink ---------- */
+/* ---------- Moments Capturing Photography palette: the public website's cream, gold and warm ink ---------- */
 @theme {
   /* cream page background, as used on the website */
   --color-cream: #f5f1ec;

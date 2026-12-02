@@ -49,12 +49,12 @@ export default function Hero() {
         <AnimatePresence mode="wait">
           <motion.div key={index} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.5 }}>
             <motion.p
-              className={`${eyebrow} text-white/70`}
+              className={`${eyebrow} text-[9px] leading-[2] text-white/70 sm:text-[11px]`}
               initial={{ opacity: 0, letterSpacing: "0.8em" }}
               animate={{ opacity: 1, letterSpacing: "0.45em" }}
               transition={{ duration: 1.4, delay: 0.3, ease: EASE }}
             >
-              {STUDIO.name} · {STUDIO.tagline}
+              {slide.kicker}
             </motion.p>
             <LetterHeading
               as="h1"
@@ -102,7 +102,7 @@ export default function Hero() {
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
-        <div className="flex items-center gap-2">
+        <div className="hidden items-center gap-2 sm:flex">
           {HERO_SLIDES.map((_, i) => (
             <button key={i} onClick={() => setIndex(i)} className="relative h-px w-10 overflow-hidden bg-white/30" aria-label={`Slide ${i + 1}`}>
               {i === index && (

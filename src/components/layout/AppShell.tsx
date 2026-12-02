@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { STUDIO } from "@/components/website/content";
 import {
   BarChart3,
   Aperture,
@@ -145,7 +146,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   const navItems = NAV_ITEMS.filter((item) => !item.permission || can(item.permission));
   const activeItem = NAV_ITEMS.find((item) => pathname.startsWith(item.href));
-  const pageTitle = PAGE_TITLES[activeItem?.href ?? ""] ?? "KR5";
+  const pageTitle = PAGE_TITLES[activeItem?.href ?? ""] ?? STUDIO.short;
   const initial = user?.name?.[0]?.toUpperCase() ?? "U";
 
   return (
@@ -165,7 +166,11 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             <div className="rounded-lg bg-gold-500 p-1.5 text-white shadow-sm shadow-gold-400/30">
               <Aperture className="h-5 w-5" />
             </div>
-            {!collapsed && <span className="font-serif text-xl tracking-[0.2em] text-stone-800 dark:text-gold-300">KR5</span>}
+            {!collapsed && (
+              <span className="font-serif text-sm leading-tight tracking-[0.12em] text-stone-800 dark:text-gold-300">
+                {STUDIO.short}
+              </span>
+            )}
           </Link>
           <button
             onClick={() => setCollapsed(!collapsed)}

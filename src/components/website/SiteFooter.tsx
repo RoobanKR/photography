@@ -12,8 +12,10 @@ export default function SiteFooter() {
     <footer className="border-t border-white/10 bg-[#111111] py-16 text-white/60">
       <div className="mx-auto flex max-w-[1400px] flex-col items-center gap-8 px-5 text-center sm:px-10">
         <Link href="/">
-          <p className="text-4xl font-light tracking-[0.35em] text-[#deb7a6]">{STUDIO.name}</p>
-          <p className="mt-2 text-[9px] uppercase tracking-[0.5em]">{STUDIO.tagline}</p>
+          <p className="mx-auto max-w-[16rem] text-xl font-light leading-[1.4] tracking-[0.18em] text-[#deb7a6] sm:max-w-none sm:text-2xl sm:tracking-[0.22em] lg:text-3xl lg:tracking-[0.25em]">
+            {STUDIO.name}
+          </p>
+          <p className="mt-3 text-[9px] uppercase tracking-[0.4em] sm:tracking-[0.5em]">{STUDIO.tagline}</p>
         </Link>
 
         <nav className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-[10px] uppercase tracking-[0.35em]">
@@ -22,9 +24,11 @@ export default function SiteFooter() {
               {item.label}
             </Link>
           ))}
-          <Link href={signedIn ? "/dashboard" : "/login"} className="text-[#ffd645] hover:text-white">
-            {signedIn ? "Studio" : "Login"}
-          </Link>
+          {signedIn && (
+            <Link href="/dashboard" className="text-[#ffd645] hover:text-white">
+              Studio
+            </Link>
+          )}
         </nav>
 
         <div className="flex gap-4">
@@ -37,7 +41,7 @@ export default function SiteFooter() {
         </div>
 
         <p className="text-xs">
-          © {new Date().getFullYear()} {STUDIO.name} {STUDIO.tagline}. All rights reserved.
+          © {new Date().getFullYear()} {STUDIO.name}. All rights reserved.
         </p>
       </div>
     </footer>

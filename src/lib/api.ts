@@ -1,4 +1,4 @@
-// Single place for talking to the KR5 API.
+// Single place for talking to the Moments Capturing Photography API.
 // The token saved in localStorage is the same token the server stores in its
 // UserToken collection at login, so a request is only treated as "logged out"
 // when the server answers 401 — never because the server is briefly unreachable.
