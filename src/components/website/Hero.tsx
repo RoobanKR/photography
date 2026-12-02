@@ -36,7 +36,13 @@ export default function Hero() {
           exit={{ opacity: 0 }}
           transition={{ duration: 1.6, ease: "easeInOut" }}
         >
-          <img src={slide.image} alt="" className="site-kenburns h-full w-full object-cover" />
+          {/* The wide frame is the default; a phone gets the slide's tall cut when
+              it has one, so the faces survive the crop. <picture> means only the
+              one the viewport matches is ever downloaded. */}
+          <picture>
+            {slide.imageMobile && <source media="(max-width: 639px)" srcSet={slide.imageMobile} />}
+            <img src={slide.image} alt="" className="site-kenburns h-full w-full object-cover" />
+          </picture>
         </motion.div>
       </AnimatePresence>
 

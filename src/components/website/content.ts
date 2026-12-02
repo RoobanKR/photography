@@ -6,6 +6,13 @@
 const unsplash = (id: string, w = 1600) =>
   `https://images.unsplash.com/photo-${id}?q=80&w=${w}&auto=format&fit=crop`;
 
+/* A phone crops a full-bleed landscape photo hard at the sides — which is exactly
+   where the faces tend to sit, so people end up looking at a wall. This asks
+   Unsplash for a tall 9:16 cut of the same photo, framed on the faces in it; the
+   hero loads it instead of the wide one under 640px. */
+const unsplashTall = (id: string, w = 900) =>
+  `https://images.unsplash.com/photo-${id}?q=80&w=${w}&auto=format&fit=crop&ar=9:16&crop=faces,center`;
+
 export const STUDIO = {
   name: "Moments Capturing Photography",
   // Short form for tight spots: the studio sidebar and the login wordmark.
@@ -53,12 +60,18 @@ export const SITE_NAV: NavItem[] = [
 
    `kicker` is the small spaced line above the title. It names what this slide
    covers, so keep it short — it sits on one line on a phone at about 35 characters. */
-export const HERO_SLIDES = [
+/* `imageMobile` is optional: give a slide one whenever the wide frame loses its
+   faces on a phone. The studio's own photos live in /public/hero. */
+export type HeroSlide = { image: string; imageMobile?: string; title: string; kicker: string; subtitle: string };
+
+export const HERO_SLIDES: HeroSlide[] = [
   { image: unsplash("1741201864879-c5e7f81c98b0", 2400), title: "Weddings", kicker: "Traditional · Candid · Drone", subtitle: "Where every glance becomes a memory" },
   { image: unsplash("1587271636175-90d58cdad458", 2400), title: "Candid & Cinematic", kicker: "Wedding films · Highlights · Reels", subtitle: "Weddings told the way they felt" },
   { image: unsplash("1582688638604-5f3e9b626fb5", 2400), title: "Baby Shower", kicker: "Valaikappu · Seemantham", subtitle: "Blessings for the newest arrival" },
-  { image: unsplash("1725659096653-0dd2bac2ef26", 2400), title: "Age Attainment", kicker: "Half saree · Manjal neerattu", subtitle: "A family milestone, dressed in silk and flowers" },
-  { image: unsplash("1730130596425-197566414dc4", 2400), title: "Baby & Birthday", kicker: "Newborn · Naming day · Birthday", subtitle: "First smiles, first steps, first candles" },
+  { image: unsplash("1725659096653-0dd2bac2ef26", 2400), imageMobile: unsplashTall("1725659096653-0dd2bac2ef26"), title: "Age Attainment", kicker: "Half saree · Manjal neerattu", subtitle: "A family milestone, dressed in silk and flowers" },
+  // The studio's own photo. The mobile file is a tall crop of the same frame,
+  // cut around the child; re-cut it from the full-size original when there is one.
+  { image: "/hero/baby-birthday.jpg", imageMobile: "/hero/baby-birthday-mobile.jpg", title: "Baby & Birthday", kicker: "Newborn · Naming day · Birthday", subtitle: "First smiles, first steps, first candles" },
   { image: unsplash("1540575467063-178a50c2df87", 2400), title: "Corporate", kicker: "Conferences · Launches · Portraits", subtitle: "Conferences, launches and the people behind them" },
   { image: unsplash("1545242640-7c9e9cc07d23", 2400), title: "Commercial", kicker: "Products · Brand films · Reels", subtitle: "Products and brand films made for every screen" },
 ];
