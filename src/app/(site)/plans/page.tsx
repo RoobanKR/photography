@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Check, X } from "lucide-react";
 import PageHeader from "@/components/website/PageHeader";
 import CtaBand from "@/components/website/CtaBand";
-import { PLANS, PLANS_BACKDROP, PLANS_CREW } from "@/components/website/content";
+import { PLANS, PLAN_FEATURES, PLANS_BACKDROP, PLANS_CREW } from "@/components/website/content";
 import { Reveal } from "@/components/website/effects";
+import { eyebrow } from "@/components/website/theme";
 
 export const metadata: Metadata = {
   title: "Pricing plans",
-  description: "Two coverage packages, from single-day cover to a full wedding and reception.",
+  description: "Two coverage packages, compared line by line, from single-day cover to a full wedding and reception.",
 };
 
 export default function PlansPage() {
@@ -35,12 +37,14 @@ export default function PlansPage() {
         <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[#141414] via-transparent to-[#141414]" />
 
         <div className="relative mx-auto max-w-[1200px] px-5 sm:px-10">
-          <div className="mx-auto grid max-w-[820px] items-center gap-8 md:grid-cols-2">
+          {/* Stretched, not centred: both cards carry the same rows, so they should
+              run to the same height and line up row for row. */}
+          <div className="mx-auto grid max-w-[880px] gap-8 md:grid-cols-2">
             {PLANS.map((plan, i) => (
-              <Reveal key={plan.name} delay={i * 0.15}>
+              <Reveal key={plan.name} delay={i * 0.15} className="h-full">
                 <div
-                  className={`relative border px-8 py-12 text-center backdrop-blur-sm ${
-                    plan.featured ? "border-[#ffd645]/70 bg-[#141414]/80 md:py-16" : "border-white/12 bg-[#141414]/70"
+                  className={`relative flex h-full flex-col border px-7 py-12 backdrop-blur-sm sm:px-9 ${
+                    plan.featured ? "border-[#ffd645]/70 bg-[#141414]/85" : "border-white/12 bg-[#141414]/75"
                   }`}
                 >
                   {plan.featured && (
@@ -48,24 +52,64 @@ export default function PlansPage() {
                       Most loved
                     </span>
                   )}
-                  <h2 className="text-xl uppercase tracking-[0.35em] text-white">{plan.name}</h2>
-                  <p className="mt-3 text-[11px] uppercase tracking-[0.3em] text-white/40">{plan.text}</p>
-                  <p className={`mt-8 text-3xl uppercase tracking-[0.3em] ${plan.featured ? "text-[#ffd645]" : "text-white/45"}`}>Discuss</p>
-                  <ul className="mt-8 space-y-3 text-sm tracking-wide text-white/55">
-                    {plan.features.map((f) => (
-                      <li key={f}>{f}</li>
+
+                  <div className="text-center">
+                    <h2 className="text-xl uppercase tracking-[0.35em] text-white">{plan.name}</h2>
+                    <p className="mt-3 text-[11px] uppercase tracking-[0.3em] text-white/40">{plan.text}</p>
+                    <p className={`mt-8 text-3xl uppercase tracking-[0.3em] ${plan.featured ? "text-[#ffd645]" : "text-white/45"}`}>
+                      Discuss
+                    </p>
+                  </div>
+
+                  {/* Every row of PLAN_FEATURES appears on both cards. A row this
+                      package does not include is still listed, crossed out, so the
+                      two columns can be read against each other line by line. */}
+                  <div className="mt-10 flex-1 border-t border-white/10 pt-8">
+                    {PLAN_FEATURES.map((group) => (
+                      <div key={group.title} className="mt-7 first:mt-0">
+                        <p className={`${eyebrow} text-[10px] text-white/35`}>{group.title}</p>
+                        <ul className="mt-4 space-y-3">
+                          {group.items.map((item) => {
+                            const value = item[plan.key];
+                            const included = value !== false;
+                            const label = typeof value === "string" ? value : item.label;
+
+                            return (
+                              <li key={item.label} className="flex items-start gap-3 text-[13px] leading-[1.6] tracking-wide">
+                                <span
+                                  role="img"
+                                  aria-label={included ? "Included" : "Not included"}
+                                  className="mt-0.5 shrink-0"
+                                >
+                                  {included ? (
+                                    <Check aria-hidden className="h-4 w-4 text-[#4ade80]" />
+                                  ) : (
+                                    <X aria-hidden className="h-4 w-4 text-[#f87171]" />
+                                  )}
+                                </span>
+                                <span className={included ? "text-white/70" : "text-white/25 line-through decoration-white/20"}>
+                                  {label}
+                                </span>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
                     ))}
-                  </ul>
-                  <Link
-                    href="/book"
-                    className={`mt-10 inline-block border px-8 py-3 text-[10px] uppercase tracking-[0.35em] transition-colors ${
-                      plan.featured
-                        ? "border-[#ffd645] text-[#ffd645] hover:bg-[#ffd645] hover:text-[#141414]"
-                        : "border-white/30 text-white hover:border-[#ffd645] hover:text-[#ffd645]"
-                    }`}
-                  >
-                    Enquire now
-                  </Link>
+                  </div>
+
+                  <div className="mt-10 text-center">
+                    <Link
+                      href="/book"
+                      className={`inline-block border px-8 py-3 text-[10px] uppercase tracking-[0.35em] transition-colors ${
+                        plan.featured
+                          ? "border-[#ffd645] text-[#ffd645] hover:bg-[#ffd645] hover:text-[#141414]"
+                          : "border-white/30 text-white hover:border-[#ffd645] hover:text-[#ffd645]"
+                      }`}
+                    >
+                      Enquire now
+                    </Link>
+                  </div>
                 </div>
               </Reveal>
             ))}
@@ -73,8 +117,8 @@ export default function PlansPage() {
 
           <Reveal delay={0.3}>
             <p className="mx-auto mt-14 max-w-2xl text-center text-sm leading-[2] tracking-wide text-white/45">
-              Travel, stay and any additional events are quoted separately so you only pay for what you actually need. Albums,
-              extra films and raw footage can be added to any package.
+              Anything crossed out above can still be added to either package. Travel, stay and extra events are quoted
+              separately, so you only pay for what you actually need.
             </p>
           </Reveal>
         </div>

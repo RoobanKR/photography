@@ -325,9 +325,55 @@ export const SERVICES = CATEGORIES.map((c) => ({
   images: c.strip,
 }));
 
+/* ---------------- Pricing plans ----------------
+   One shared feature list, shown in full on BOTH cards, so what Standard leaves
+   out is as plain to see as what it includes. Per row and per plan:
+     true      -> included, worded as `label`
+     "a string" -> included, but worded differently for that plan
+     false     -> not in that package (shown with a red cross)
+
+   WARNING: the rows below are a reasonable guess at what the two packages hold,
+   not something the studio confirmed. Check every line against what is actually
+   delivered before this page goes live — a tick here is a promise to a client. */
+export type PlanValue = boolean | string;
+export type PlanFeature = { label: string; standard: PlanValue; premium: PlanValue };
+export type PlanGroup = { title: string; items: PlanFeature[] };
+
+export const PLAN_FEATURES: PlanGroup[] = [
+  {
+    title: "On the day",
+    items: [
+      { label: "Photographer", standard: "1 photographer", premium: "2 photographers" },
+      { label: "Cinematographer", standard: false, premium: "1 cinematographer" },
+      { label: "Traditional & candid photos", standard: true, premium: true },
+      { label: "Drone coverage", standard: false, premium: true },
+      { label: "Reception / second day cover", standard: false, premium: true },
+    ],
+  },
+  {
+    title: "Films",
+    items: [
+      { label: "Teaser reel for social media", standard: true, premium: true },
+      { label: "Highlight film", standard: false, premium: true },
+      { label: "Full ceremony film", standard: false, premium: true },
+    ],
+  },
+  {
+    title: "After the event",
+    items: [
+      { label: "Edited photos", standard: "Edited photos in 3 weeks", premium: "Edited photos in 2 weeks" },
+      { label: "Online gallery with QR", standard: true, premium: true },
+      { label: "Face search in the gallery", standard: false, premium: true },
+      { label: "Printed photo album", standard: false, premium: "Premium photo album" },
+      { label: "Raw files on a drive", standard: false, premium: true },
+    ],
+  },
+];
+
+// `key` picks this plan's column out of every PLAN_FEATURES row.
 export const PLANS = [
-  { name: "Standard", text: "Single-day coverage", features: ["1 photographer", "Candid & traditional photos", "Online gallery with QR", "Edited photos in 3 weeks"] },
-  { name: "Premium", text: "Wedding + reception", features: ["2 photographers + 1 filmmaker", "Highlight film", "Online gallery with face search", "Premium photo album"], featured: true },
+  { name: "Standard", text: "Single-day coverage", key: "standard" as const },
+  { name: "Premium", text: "Wedding + reception", key: "premium" as const, featured: true },
 ];
 
 /* ---------------- Reviews ----------------
