@@ -4,7 +4,7 @@ import Hero from "@/components/website/Hero";
 import FilmStrip from "@/components/website/FilmStrip";
 import CtaBand from "@/components/website/CtaBand";
 import ReviewCard from "@/components/website/ReviewCard";
-import { CATEGORIES, COUNTERS, GOOGLE_REVIEW_URL, MARQUEE, PORTFOLIO, REVIEWS, STORIES, STUDIO } from "@/components/website/content";
+import { CATEGORIES, COUNTERS, GOOGLE_REVIEW_URL, INTRO_IMAGE, MARQUEE, PORTFOLIO, REVIEWS, STORIES, STUDIO } from "@/components/website/content";
 import { Counter, LetterHeading, Reveal, RevealImage } from "@/components/website/effects";
 import { display, eyebrow, goldButton, outlineButton } from "@/components/website/theme";
 
@@ -58,7 +58,7 @@ function Intro() {
         </div>
 
         <div className="relative -mx-5 h-[420px] sm:mx-0 sm:h-[560px]">
-          <RevealImage src={STORIES[0].image} alt="Wedding couple" className="absolute right-0 top-0 h-[80%] w-full sm:w-[72%]" />
+          <RevealImage src={INTRO_IMAGE} alt="Wedding couple" className="absolute right-0 top-0 h-[80%] w-full sm:w-[72%]" />
           <RevealImage
             src={PORTFOLIO[0]}
             alt="Bride portrait"

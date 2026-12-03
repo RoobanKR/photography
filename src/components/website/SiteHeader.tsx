@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Instagram, Minus, Plus, X, Youtube } from "lucide-react";
+import { ChevronDown, Facebook, Instagram, Minus, Plus, X } from "lucide-react";
 import { useScrolled, useSignedIn } from "@/components/website/clientState";
 import { SITE_NAV, STUDIO, type NavItem } from "@/components/website/content";
 import { EASE } from "@/components/website/theme";
@@ -53,11 +53,11 @@ export default function SiteHeader() {
                 alt=""
                 className={`shrink-0 transition-all duration-500 ${scrolled ? "h-10 w-10 sm:h-12 sm:w-12" : "h-11 w-11 sm:h-16 sm:w-16"}`}
               />
-              <span className="flex max-w-[11rem] flex-col leading-none sm:max-w-none">
-                <span className="text-sm font-light leading-[1.35] tracking-[0.18em] text-[#deb7a6] sm:text-xl sm:tracking-[0.2em] lg:text-2xl">
+              <span className="flex max-w-[12.5rem] flex-col leading-none sm:max-w-none">
+                <span className="text-[17px] font-light leading-[1.3] tracking-[0.14em] text-[#ffd645] sm:text-xl sm:tracking-[0.2em] lg:text-2xl">
                   {STUDIO.name}
                 </span>
-                <span className="mt-1.5 text-[8px] uppercase tracking-[0.4em] text-white/50 sm:tracking-[0.5em]">{STUDIO.tagline}</span>
+                <span className="mt-1.5 text-[9px] uppercase tracking-[0.35em] text-white/50 sm:text-[8px] sm:tracking-[0.5em]">{STUDIO.tagline}</span>
               </span>
             </Link>
 
@@ -65,8 +65,8 @@ export default function SiteHeader() {
               <HeaderSocial href={STUDIO.instagram} label="Instagram">
                 <Instagram className="h-3.5 w-3.5" />
               </HeaderSocial>
-              <HeaderSocial href={STUDIO.youtube} label="YouTube">
-                <Youtube className="h-3.5 w-3.5" />
+              <HeaderSocial href={STUDIO.facebook} label="Facebook">
+                <Facebook className="h-3.5 w-3.5" />
               </HeaderSocial>
               {/* Only for signed-in staff — visitors never see a login link */}
               {signedIn && (
@@ -199,7 +199,7 @@ function MobileMenu({
         >
           <div className="mx-auto max-w-[700px] px-5 py-6 sm:px-10">
             <div className="flex items-center justify-between">
-              <span className="max-w-[12rem] text-base font-light leading-[1.35] tracking-[0.18em] text-[#deb7a6]">{STUDIO.name}</span>
+              <span className="max-w-[14rem] text-lg font-light leading-[1.3] tracking-[0.14em] text-[#ffd645]">{STUDIO.name}</span>
               <button onClick={onClose} className="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-white/70 hover:text-white">
                 Close <X className="h-5 w-5" />
               </button>

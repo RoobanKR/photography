@@ -3,7 +3,7 @@
    spacing, gold section titles, a blush wordmark, hairline rules and square
    corners throughout.
 
-   Palette: ink #141414 (page), gold #ffd645 (titles), blush #deb7a6 (wordmark). */
+   Palette: ink #141414 (page), gold #ffd645 (titles and the wordmark), blush #deb7a6 (button hover). */
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 

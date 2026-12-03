@@ -1,8 +1,10 @@
 /* The base site's signature band: a full-bleed row of photos at one height,
    uneven widths and 1px gaps, drifting sideways on its own. */
 
-// Mixed shapes give the strip the uneven, justified rhythm of the reference site.
-const STRIP_ASPECTS = ["3/4", "3/2", "1/1", "4/5", "16/10"];
+// Mixed shapes give the strip its uneven, justified rhythm — but all of them
+// upright now, since the photographs are portrait and a wide cell would crop
+// the heads off them.
+const STRIP_ASPECTS = ["3/4", "4/5", "2/3", "4/5", "3/4"];
 
 export default function FilmStrip({ images, reverse = false }: { images: string[]; reverse?: boolean }) {
   // One half of the track has to be wider than the viewport for the loop to be
@@ -17,7 +19,7 @@ export default function FilmStrip({ images, reverse = false }: { images: string[
           <div
             key={i}
             style={{ aspectRatio: STRIP_ASPECTS[i % STRIP_ASPECTS.length] }}
-            className="h-32 shrink-0 overflow-hidden bg-white/5 sm:h-44 lg:h-56"
+            className="h-44 shrink-0 overflow-hidden bg-white/5 sm:h-48 lg:h-56"
           >
             <img
               src={image}

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { fullSize } from "@/components/website/content";
 import { EASE } from "@/components/website/theme";
 
 /* A mosaic of photos that opens into a full-screen lightbox. Used by the
@@ -28,7 +29,9 @@ export default function PhotoGrid({ images, columns = 3 }: { images: string[]; c
           <motion.button
             key={`${src}-${i}`}
             onClick={() => setOpen(i)}
-            className={`group relative overflow-hidden ${i % 5 === 0 ? "row-span-2" : ""}`}
+            /* The tall cell is a desktop idea: on a phone it throws the two columns
+               out of step and leaves the last photo sitting alone. */
+            className={`group relative overflow-hidden ${i % 5 === 0 ? "md:row-span-2" : ""}`}
             initial={{ opacity: 0, scale: 0.94 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-60px" }}
@@ -38,8 +41,8 @@ export default function PhotoGrid({ images, columns = 3 }: { images: string[]; c
               src={src}
               alt={`Photo ${i + 1}`}
               loading="lazy"
-              className={`h-full w-full object-cover transition-all duration-[1.2s] ease-out group-hover:scale-110 group-hover:brightness-75 ${
-                i % 5 === 0 ? "aspect-[3/4] md:aspect-auto" : "aspect-square"
+              className={`aspect-[3/4] h-full w-full object-cover transition-all duration-[1.2s] ease-out group-hover:scale-110 group-hover:brightness-75 ${
+                i % 5 === 0 ? "md:aspect-auto" : ""
               }`}
             />
             <span className="absolute inset-3 flex items-center justify-center border border-white/0 transition-all duration-700 group-hover:border-[#ffd645]/70">
@@ -63,7 +66,7 @@ export default function PhotoGrid({ images, columns = 3 }: { images: string[]; c
             <AnimatePresence mode="wait">
               <motion.img
                 key={open}
-                src={images[open].replace("w=900", "w=2000")}
+                src={fullSize(images[open])}
                 alt=""
                 className="max-h-[88vh] max-w-full object-contain"
                 initial={{ opacity: 0, scale: 0.96 }}

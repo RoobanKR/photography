@@ -24,16 +24,20 @@ export default function PlansPage() {
 
       <section className="relative overflow-hidden bg-[#141414] py-16 text-white sm:py-24">
         {/* The crew at work, behind the cards: cameraman and couple on the left, the
-            light man on the right. Dimmed hard, with the seam between the two halves
-            faded out, so the package cards stay the thing you read. */}
-        <div aria-hidden className="absolute inset-0 grid grid-cols-1 sm:grid-cols-2">
-          <img src={PLANS_CREW.left} alt="" className="h-full w-full object-cover opacity-30" />
-          {/* A left/right split makes no sense once the cards stack, so phones get the one frame. */}
-          <img src={PLANS_CREW.right} alt="" className="hidden h-full w-full object-cover opacity-30 sm:block" />
+            light man on the right. Both frames read clearly now — the cards above
+            them are solid enough to stay the thing you read. */}
+        <div aria-hidden className="absolute inset-0 grid grid-rows-2 sm:grid-cols-2 sm:grid-rows-1">
+          {/* Side by side on a wide screen; stacked on a phone, where the section is
+              tall and narrow, so each frame keeps its shape instead of being cropped
+              to a sliver. */}
+          <img src={PLANS_CREW.left} alt="" className="h-full w-full object-cover opacity-50 sm:opacity-40" />
+          <img src={PLANS_CREW.right} alt="" className="h-full w-full object-cover opacity-50 sm:opacity-40" />
         </div>
         {/* Flat veil, not a left-to-right gradient: the two crew members sit mid-half,
             exactly where a horizontal gradient would darken them most. */}
-        <div aria-hidden className="absolute inset-0 bg-[#141414]/60" />
+        {/* Phones get the brighter backdrop they were asked for; on a laptop the
+            cards sit wider and thinner, so the frames go back to a whisper. */}
+        <div aria-hidden className="absolute inset-0 bg-[#141414]/40 sm:bg-[#141414]/55" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[#141414] via-transparent to-[#141414]" />
 
         <div className="relative mx-auto max-w-[1200px] px-5 sm:px-10">
@@ -44,7 +48,7 @@ export default function PlansPage() {
               <Reveal key={plan.name} delay={i * 0.15} className="h-full">
                 <div
                   className={`relative flex h-full flex-col border px-7 py-12 backdrop-blur-sm sm:px-9 ${
-                    plan.featured ? "border-[#ffd645]/70 bg-[#141414]/85" : "border-white/12 bg-[#141414]/75"
+                    plan.featured ? "border-[#ffd645]/70 bg-[#141414]/90" : "border-white/12 bg-[#141414]/85"
                   }`}
                 >
                   {plan.featured && (

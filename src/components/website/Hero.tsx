@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, ChevronLeft, ChevronRight, Instagram, Youtube } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Facebook, Instagram } from "lucide-react";
 import { HERO_SLIDES, STUDIO } from "@/components/website/content";
 import { LetterHeading } from "@/components/website/effects";
-import { EASE, eyebrow } from "@/components/website/theme";
+import { EASE } from "@/components/website/theme";
 
 const SLIDE_MS = 6500;
 
@@ -54,18 +54,12 @@ export default function Hero() {
       >
         <AnimatePresence mode="wait">
           <motion.div key={index} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.5 }}>
-            <motion.p
-              className={`${eyebrow} text-[9px] leading-[2] text-white/70 sm:text-[11px]`}
-              initial={{ opacity: 0, letterSpacing: "0.8em" }}
-              animate={{ opacity: 1, letterSpacing: "0.45em" }}
-              transition={{ duration: 1.4, delay: 0.3, ease: EASE }}
-            >
-              {slide.kicker}
-            </motion.p>
+            {/* Title first — the small spaced line that used to sit above it is gone,
+                so each slide is the name of the service and the one line under it. */}
             <LetterHeading
               as="h1"
               text={slide.title}
-              className="mt-6 text-4xl font-light uppercase tracking-[0.15em] sm:text-7xl sm:tracking-[0.25em] lg:text-8xl"
+              className="text-4xl font-light uppercase tracking-[0.15em] sm:text-7xl sm:tracking-[0.25em] lg:text-8xl"
             />
             <motion.p
               className="mt-7 text-[11px] font-light uppercase tracking-[0.25em] text-white/70 sm:text-sm sm:tracking-[0.35em]"
@@ -93,8 +87,8 @@ export default function Hero() {
         <a href={STUDIO.instagram} target="_blank" rel="noreferrer" className="hover:text-[#ffd645]">
           <Instagram className="h-4 w-4" />
         </a>
-        <a href={STUDIO.youtube} target="_blank" rel="noreferrer" className="hover:text-[#ffd645]">
-          <Youtube className="h-4 w-4" />
+        <a href={STUDIO.facebook} target="_blank" rel="noreferrer" className="hover:text-[#ffd645]">
+          <Facebook className="h-4 w-4" />
         </a>
         <span className="h-16 w-px bg-white/40" />
       </div>

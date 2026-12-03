@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Mail, MapPin, Phone } from "lucide-react";
 import PageHeader from "@/components/website/PageHeader";
 import EnquiryForm from "@/components/website/EnquiryForm";
-import { CONTACT_BACKDROP, STUDIO } from "@/components/website/content";
+import { BOOK_BACKDROP, CONTACT_BACKDROP, STUDIO } from "@/components/website/content";
 import { Reveal } from "@/components/website/effects";
 import { eyebrow } from "@/components/website/theme";
 
@@ -21,8 +21,20 @@ export default function BookPage() {
         backdrop={CONTACT_BACKDROP}
       />
 
-      <section className="bg-[#141414] py-16 text-white sm:py-24">
-        <div className="mx-auto grid max-w-[1300px] gap-14 px-5 sm:px-10 lg:grid-cols-[0.8fr_1fr]">
+      <section className="relative overflow-x-clip bg-[#141414] py-16 text-white sm:py-24">
+        {/* A frame of the studio's own work sits behind the form, faded back far
+            enough that the fields and the contact lines stay easy to read. */}
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          {/* Sticky, not stretched: the section is far taller than a phone screen, so a
+              full-height image would smear one frame over the whole page. This holds a
+              screen-sized frame in place while the form scrolls past it. */}
+          <img src={BOOK_BACKDROP} alt="" className="sticky top-0 h-screen w-full object-cover opacity-30 lg:opacity-[0.18]" />
+        </div>
+        {/* A flat veil, not a vertical gradient — the section runs well past one
+            screen, and a gradient would end in solid black over most of the form. */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[#141414]/60 lg:bg-[#141414]/75" />
+
+        <div className="relative mx-auto grid max-w-[1300px] gap-14 px-5 sm:px-10 lg:grid-cols-[0.8fr_1fr]">
           <div>
             <Reveal>
               <p className={`${eyebrow} text-[#ffd645]`}>Hey there</p>

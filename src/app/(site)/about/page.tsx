@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/website/PageHeader";
 import CtaBand from "@/components/website/CtaBand";
-import { COUNTERS, PARALLAX_BACKDROP, PORTFOLIO, STORIES, STUDIO } from "@/components/website/content";
+import { COUNTERS, INTRO_IMAGE, PARALLAX_BACKDROP, PORTFOLIO, STUDIO } from "@/components/website/content";
 import { Counter, LetterHeading, Reveal, RevealImage } from "@/components/website/effects";
 import { display, eyebrow } from "@/components/website/theme";
 
@@ -24,7 +24,7 @@ export default function AboutPage() {
       <section className="py-16 sm:py-24">
         <div className="mx-auto grid max-w-[1400px] items-center gap-10 px-5 sm:px-10 lg:grid-cols-2 lg:gap-16">
           <div className="relative -mx-5 order-2 h-[420px] sm:mx-0 sm:h-[560px] lg:order-1">
-            <RevealImage src={STORIES[0].image} alt="Wedding couple" className="absolute left-0 top-0 h-[80%] w-full sm:w-[72%]" />
+            <RevealImage src={INTRO_IMAGE} alt="Wedding couple" className="absolute left-0 top-0 h-[80%] w-full sm:w-[72%]" />
             <RevealImage
               src={PORTFOLIO[0]}
               alt="Bride portrait"

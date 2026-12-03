@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Instagram, Youtube } from "lucide-react";
+import { Facebook, Instagram } from "lucide-react";
 import { useSignedIn } from "@/components/website/clientState";
 import { SITE_NAV, STUDIO } from "@/components/website/content";
 
@@ -35,8 +35,8 @@ export default function SiteFooter() {
           <FooterSocial href={STUDIO.instagram} label="Instagram">
             <Instagram className="h-4 w-4" />
           </FooterSocial>
-          <FooterSocial href={STUDIO.youtube} label="YouTube">
-            <Youtube className="h-4 w-4" />
+          <FooterSocial href={STUDIO.facebook} label="Facebook">
+            <Facebook className="h-4 w-4" />
           </FooterSocial>
         </div>
 

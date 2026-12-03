@@ -1,7 +1,11 @@
 // Everything the public website says lives here, so the studio can edit it in one place.
-// Photos are Indian-wedding stock images from Unsplash: swap them for the studio's own
-// work (Cloudinary URLs work too). Keep the ?w= values as they are — the portfolio
-// lightbox and the film strips resize by swapping the width in the URL.
+// Photos are Unsplash stock standing in for the studio's own work (Cloudinary URLs work
+// too). Every one was picked to read as SOUTH INDIAN — Tamil and Kerala weddings, silk
+// sarees, jasmine, temple jewellery, veshti, thali. North Indian frames (lehenga and
+// dupatta, sherwani and turban, mandap, mehndi) do not belong on this site, so check any
+// photo you add by looking at it, not by trusting the search word that found it.
+// Keep the ?w= values as they are — the portfolio lightbox and the film strips resize
+// by swapping the width in the URL.
 
 const unsplash = (id: string, w = 1600) =>
   `https://images.unsplash.com/photo-${id}?q=80&w=${w}&auto=format&fit=crop`;
@@ -13,6 +17,20 @@ const unsplash = (id: string, w = 1600) =>
 const unsplashTall = (id: string, w = 900) =>
   `https://images.unsplash.com/photo-${id}?q=80&w=${w}&auto=format&fit=crop&ar=9:16&crop=faces,center`;
 
+/* ---------------- The studio's own photographs ----------------
+   Real work, in /public/studio, two sizes of each file: -w900 for the grids and
+   the drifting strips, -w2000 for heroes, page backdrops and the lightbox.
+   Add a photo by dropping both sizes in that folder and naming it here — the
+   build script that made them is in the project notes. */
+const studio = (name: string) => `/studio/${name}-w900.jpg`;
+const studioBig = (name: string) => `/studio/${name}-w2000.jpg`;
+
+/* The lightbox opens the large copy. Unsplash carries the width in the query
+   string, the studio's own files carry it in the file name — this covers both,
+   and hands back anything else untouched. */
+export const fullSize = (src: string) =>
+  src.includes("w=900") ? src.replace("w=900", "w=2000") : src.replace("-w900.jpg", "-w2000.jpg");
+
 export const STUDIO = {
   name: "Moments Capturing Photography",
   // Short form for tight spots: the studio sidebar and the login wordmark.
@@ -22,8 +40,8 @@ export const STUDIO = {
   whatsapp: "917904987386", // country code + number, no spaces
   email: "hello@momentscapturing.com",
   location: "Available across India",
-  instagram: "https://instagram.com/",
-  youtube: "https://youtube.com/",
+  instagram: "https://www.instagram.com/momentscapturing.in",
+  facebook: "https://www.facebook.com/share/1CHDJHBAA1/",
 };
 
 /* ---------------- Navigation ----------------
@@ -40,6 +58,7 @@ export const SITE_NAV: NavItem[] = [
       { href: "/portfolio/wedding", label: "Wedding" },
       { href: "/portfolio/couples", label: "Couple Shoots" },
       { href: "/portfolio/films", label: "Candid & Films" },
+      { href: "/portfolio/documentary", label: "Documentary Films" },
       { href: "/portfolio/corporate", label: "Corporate" },
       { href: "/portfolio/commercial", label: "Commercial" },
       { href: "/portfolio/events", label: "Maternity & Events" },
@@ -54,33 +73,39 @@ export const SITE_NAV: NavItem[] = [
 ];
 
 /* One slide per service the studio shoots, in the order they appear on the hero.
-   All seven are Unsplash stock standing in for the studio's own work — swap the
+   Most are Unsplash stock standing in for the studio's own work — swap the
    ids for real photos. Pick landscape frames with the subject near the centre:
    the hero is full-bleed `object-cover`, so a tall photo loses its top and bottom.
 
-   `kicker` is the small spaced line above the title. It names what this slide
-   covers, so keep it short — it sits on one line on a phone at about 35 characters. */
+   A slide is the title and the line under it, nothing above: the small spaced
+   kicker that used to sit over the title was dropped on the studio's request. */
 /* `imageMobile` is optional: give a slide one whenever the wide frame loses its
    faces on a phone. The studio's own photos live in /public/hero. */
-export type HeroSlide = { image: string; imageMobile?: string; title: string; kicker: string; subtitle: string };
+export type HeroSlide = { image: string; imageMobile?: string; title: string; subtitle: string };
 
 export const HERO_SLIDES: HeroSlide[] = [
-  { image: unsplash("1741201864879-c5e7f81c98b0", 2400), title: "Weddings", kicker: "Traditional · Candid · Drone", subtitle: "Where every glance becomes a memory" },
-  { image: unsplash("1587271636175-90d58cdad458", 2400), title: "Candid & Cinematic", kicker: "Wedding films · Highlights · Reels", subtitle: "Weddings told the way they felt" },
-  { image: unsplash("1582688638604-5f3e9b626fb5", 2400), title: "Baby Shower", kicker: "Valaikappu · Seemantham", subtitle: "Blessings for the newest arrival" },
-  { image: unsplash("1725659096653-0dd2bac2ef26", 2400), imageMobile: unsplashTall("1725659096653-0dd2bac2ef26"), title: "Age Attainment", kicker: "Half saree · Manjal neerattu", subtitle: "A family milestone, dressed in silk and flowers" },
-  // The studio's own photo. The mobile file is a tall crop of the same frame,
-  // cut around the child; re-cut it from the full-size original when there is one.
-  { image: "/hero/baby-birthday.jpg", imageMobile: "/hero/baby-birthday-mobile.jpg", title: "Baby & Birthday", kicker: "Newborn · Naming day · Birthday", subtitle: "First smiles, first steps, first candles" },
-  { image: unsplash("1540575467063-178a50c2df87", 2400), title: "Corporate", kicker: "Conferences · Launches · Portraits", subtitle: "Conferences, launches and the people behind them" },
-  { image: unsplash("1545242640-7c9e9cc07d23", 2400), title: "Commercial", kicker: "Products · Brand films · Reels", subtitle: "Products and brand films made for every screen" },
+  { image: unsplash("1741201864879-c5e7f81c98b0", 2400), title: "Weddings", subtitle: "Where every glance becomes a memory" },
+  { image: studioBig("ring-of-light"), title: "Candid & Cinematic", subtitle: "Weddings told the way they felt" },
+  // Stock: the studio has no baby-shower frame in the folder yet.
+  { image: unsplash("1788067694849-91b88f7f4bc3", 2400), title: "Baby Shower", subtitle: "Blessings for the newest arrival" },
+  { image: unsplash("1725659096653-0dd2bac2ef26", 2400), imageMobile: unsplashTall("1725659096653-0dd2bac2ef26"), title: "Age Attainment", subtitle: "A family milestone, dressed in silk and flowers" },
+  // The mobile file is a tall crop of the same frame, cut around the child.
+  { image: "/hero/baby-birthday.jpg", imageMobile: "/hero/baby-birthday-mobile.jpg", title: "Baby & Birthday", subtitle: "First smiles, first steps, first candles" },
+  { image: unsplash("1768396855390-0728fa9c21e1", 2400), title: "Corporate", subtitle: "Conferences, launches and the people behind them" },
+  { image: unsplash("1779518079974-cf5b467d3285", 2400), title: "Commercial", subtitle: "Products and brand films made for every screen" },
 ];
 
+/* The big photo in the home and about intros. Its own entry, so it cannot end up
+   being the same frame as the first story card further down the same page. */
+export const INTRO_IMAGE = studio("couple-window-01");
+
+/* Four different shoots, deliberately: the green-doorway pair were two frames of
+   the same couple at the same wall, which read as the photo repeated twice. */
 export const STORIES = [
-  { names: "Anu & Karthik", place: "Wedding · Madurai", image: unsplash("1764286954620-28029fbae9b6", 1000) },
-  { names: "Divya & Rahul", place: "Pre-wedding · Ooty", image: unsplash("1774814328175-86c1ed4949e6", 1000) },
-  { names: "Meera & Arun", place: "Wedding · Chennai", image: unsplash("1756190564669-215843660e93", 1000) },
-  { names: "Kavya & Vikram", place: "Reception · Coimbatore", image: unsplash("1779475559689-a19f9c339352", 1000) },
+  { names: "Anu & Karthik", place: "Wedding · Madurai", image: studio("couple-gold-saree") },
+  { names: "Divya & Rahul", place: "Pre-wedding · Ooty", image: studio("couple-branches") },
+  { names: "Meera & Arun", place: "Wedding · Chennai", image: studio("couple-seated") },
+  { names: "Kavya & Vikram", place: "Reception · Coimbatore", image: studio("couple-yellow-laugh") },
 ];
 
 // Shown as big faded numbers that count up. Replace with the studio's real figures.
@@ -91,31 +116,33 @@ export const COUNTERS = [
   { value: 1, suffix: "M+", label: "Photos delivered" },
 ];
 
+/* Only PORTFOLIO[0] is on the page — it is the small inset in the home and about
+   intros — but the rest are kept here as the shortlist to draw from. All upright. */
 export const PORTFOLIO = [
-  unsplash("1610173827043-9db50e0d8ef9", 900), // bridal portrait — also the inset in the intro section
-  unsplash("1621801306185-8c0ccf9c8eb8", 900), // henna hands, bangles
-  unsplash("1681717166573-f71589207785", 900), // haldi
-  unsplash("1769500809146-953b80aaa98e", 900), // bride between blue windows
-  unsplash("1505932794465-147d1f1b2c97", 900), // mehndi hands
-  unsplash("1599462616558-2b75fd26a283", 900), // sherwani & lehenga couple
-  unsplash("1702378154233-9b870ff8f1b3", 900),
-  unsplash("1589463349208-95817c91f971", 900), // marigold hangings
-  unsplash("1769500810743-5e5dd4fd5848", 900),
-  unsplash("1767790693955-bb886f16dce9", 900),
+  studio("bride-pink-diamond"), // the inset in the home intro
+  studio("bride-jasmine"),
+  studio("wedding-rings"),
+  studio("groom-tie"),
+  studio("maroon-gold-portrait"),
+  studio("bride-smile"),
+  studio("couple-yellow-laugh"),
+  studio("car-silhouette"),
 ];
 
-export const PARALLAX_BACKDROP = unsplash("1773745060497-4cc1df774c72", 2400);
-export const CONTACT_BACKDROP = unsplash("1745573673416-66e829644ae9", 2400);
-// Sits at 20% opacity behind the /plans title — a photographer at work covering a wedding.
-export const PLANS_BACKDROP = unsplash("1629756048377-09540f52caa1", 2400);
-// The split backdrop behind the package cards: the crew at work. Left is a cameraman
-// filming a couple, right is the light man. Both run heavily dimmed, so pick frames
-// with a clear subject rather than fine detail.
-export const REVIEWS_BACKDROP = unsplash("1589463349208-95817c91f971", 2400);
+// Behind the home-page parallax band: a night reception, moon and all.
+export const PARALLAX_BACKDROP = studioBig("couple-moonlight");
+export const CONTACT_BACKDROP = studioBig("album-spread-hall");
+// Sits faded behind the enquiry form on /book.
+export const BOOK_BACKDROP = studioBig("beach-hug");
+// Sits at 20% opacity behind the /plans title.
+export const PLANS_BACKDROP = studioBig("temple-hands-02");
+export const REVIEWS_BACKDROP = unsplash("1785947952622-19c94282372b", 2400);
 
+// The split backdrop behind the package cards: a crew at work. Still stock —
+// swap in a photo of your own team on a shoot when there is one.
 export const PLANS_CREW = {
   left: unsplash("1766224242540-836020f0c64e", 1600),
-  right: unsplash("1601228552459-f648744df0d4", 1600),
+  right: unsplash("1775879984670-f69d23951851", 1600),
 };
 
 /* ---------------- Portfolio categories ----------------
@@ -140,24 +167,27 @@ export const CATEGORIES: Category[] = [
     text: "Traditional, candid and drone coverage across every ritual of the wedding.",
     intro:
       "A wedding is the one day your whole family stands in the same room. We cover it end to end — muhurtham, reception and everything in between — with a team that knows when to step in and when to stay out of the way. Traditional frames for the album, candid frames for you, and drone coverage where the venue deserves it.",
-    cover: unsplash("1587271407850-8d438ca9fdf2", 1600),
+    cover: studioBig("bride-red-ceremony"),
     strip: [
-      unsplash("1587271407850-8d438ca9fdf2", 900),
-      unsplash("1621801306185-8c0ccf9c8eb8", 900),
-      unsplash("1599462616558-2b75fd26a283", 900),
-      unsplash("1589463349208-95817c91f971", 900),
-      unsplash("1610173827043-9db50e0d8ef9", 900),
+      studio("thali-moment"),
+      studio("bride-jasmine"),
+      studio("couple-garlands"),
+      studio("bride-smile"),
+      studio("couple-gold-saree"),
     ],
     gallery: [
-      unsplash("1587271407850-8d438ca9fdf2", 900),
-      unsplash("1621801306185-8c0ccf9c8eb8", 900),
-      unsplash("1599462616558-2b75fd26a283", 900),
-      unsplash("1589463349208-95817c91f971", 900),
-      unsplash("1610173827043-9db50e0d8ef9", 900),
-      unsplash("1681717166573-f71589207785", 900),
-      unsplash("1769500809146-953b80aaa98e", 900),
-      unsplash("1505932794465-147d1f1b2c97", 900),
-      unsplash("1756190564669-215843660e93", 900),
+      studio("thali-moment"),
+      studio("bride-jasmine"),
+      studio("couple-garlands"),
+      studio("bride-smile"),
+      studio("couple-gold-saree"),
+      studio("bride-resting"),
+      studio("bride-pink-diamond"),
+      studio("bride-eyes"),
+      studio("bride-mono"),
+      studio("groom-tie"),
+      studio("bridal-jewellery"),
+      studio("bride-green-silk"),
     ],
   },
   {
@@ -167,24 +197,27 @@ export const CATEGORIES: Category[] = [
     text: "Pre-wedding and post-wedding shoots, engagements and save-the-dates.",
     intro:
       "A couple shoot is the one time the two of you are not sharing the day with three hundred guests. We pick a location and an hour of good light, keep the crew small, and let you walk and talk and sit about until the pictures stop looking like poses. Pre-wedding for the invitation and the save-the-date, post-wedding when you want the outfits again without the schedule.",
-    cover: unsplash("1767333586238-5fe2e8e62b0e", 1600),
+    cover: studioBig("beach-hug"),
     strip: [
-      unsplash("1767333586238-5fe2e8e62b0e", 900),
-      unsplash("1735052709798-2abcc8c0d6e1", 900),
-      unsplash("1743685102554-ef8e4eb11415", 900),
-      unsplash("1774814319845-2d056f2aa9fb", 900),
-      unsplash("1720105761843-18bf89dbb570", 900),
+      studio("couple-grass"),
+      studio("couple-branches"),
+      studio("couple-green-door"),
+      studio("couple-seated"),
+      studio("car-silhouette"),
     ],
     gallery: [
-      unsplash("1767333586238-5fe2e8e62b0e", 900),
-      unsplash("1735052709798-2abcc8c0d6e1", 900),
-      unsplash("1743685102554-ef8e4eb11415", 900),
-      unsplash("1774814319845-2d056f2aa9fb", 900),
-      unsplash("1720105761843-18bf89dbb570", 900),
-      unsplash("1614662002283-540ccac5b0f9", 900),
-      unsplash("1715285977818-7bf580da7eeb", 900),
-      unsplash("1791138689700-972909ff64b6", 900),
-      unsplash("1715285977515-6189c899f181", 900),
+      studio("couple-grass"),
+      studio("couple-branches"),
+      studio("couple-green-door"),
+      studio("couple-seated"),
+      studio("car-silhouette"),
+      studio("beach-frame"),
+      studio("couple-wall"),
+      studio("couple-window-01"),
+      studio("couple-window-02"),
+      studio("temple-hands-01"),
+      studio("temple-hands-02"),
+      studio("beach-hug"),
     ],
   },
   {
@@ -194,24 +227,53 @@ export const CATEGORIES: Category[] = [
     text: "Highlight reels and full-length films cut the way the day actually felt.",
     intro:
       "Our films are cut from what actually happened, not from a shot list. A three-minute highlight reel you will share the same week, a longer film with the speeches and the vows intact, and vertical cuts for the reels your friends will watch first.",
-    cover: unsplash("1764286954620-28029fbae9b6", 1600),
+    cover: studioBig("couple-moonlight"),
     strip: [
-      unsplash("1764286954620-28029fbae9b6", 900),
-      unsplash("1774814328175-86c1ed4949e6", 900),
-      unsplash("1756190564669-215843660e93", 900),
-      unsplash("1779475559689-a19f9c339352", 900),
-      unsplash("1774814319627-6b105a4dbf03", 900),
+      studio("ring-of-light"),
+      studio("couple-laugh"),
+      studio("couple-yellow-laugh"),
+      studio("ceremony-sparkles"),
+      studio("car-silhouette"),
     ],
     gallery: [
-      unsplash("1764286954620-28029fbae9b6", 900),
-      unsplash("1774814328175-86c1ed4949e6", 900),
-      unsplash("1756190564669-215843660e93", 900),
-      unsplash("1779475559689-a19f9c339352", 900),
-      unsplash("1774814319627-6b105a4dbf03", 900),
-      unsplash("1630526720753-aa4e71acf67d", 900),
-      unsplash("1702378154233-9b870ff8f1b3", 900),
-      unsplash("1767790693955-bb886f16dce9", 900),
-      unsplash("1587271636175-90d58cdad458", 900),
+      studio("ring-of-light"),
+      studio("couple-laugh"),
+      studio("couple-yellow-laugh"),
+      studio("ceremony-sparkles"),
+      studio("double-exposure"),
+      studio("night-lights"),
+      studio("couple-moonlight"),
+      studio("bride-mono"),
+      studio("couple-gold-saree"),
+      studio("car-silhouette"),
+    ],
+  },
+  {
+    slug: "documentary",
+    title: "Documentary Wedding Films",
+    short: "Documentary Films",
+    text: "The whole day filmed as it happened — unposed, unscripted, in the order it ran.",
+    intro:
+      "A documentary film is the day itself, left in its own order. Nothing is re-staged for the camera: no second entry, no vows said again for a better angle, no shot list your family has to perform. We film quietly from the morning preparations to the last send-off, record the vows and the speeches on proper audio, and cut a film that runs the way the day ran. It is the one you will put on years from now to hear your grandfather’s voice again.",
+    cover: studioBig("temple-hands-01"),
+    strip: [
+      studio("ceremony-sparkles"),
+      studio("couple-garlands"),
+      studio("thali-moment"),
+      studio("couple-yellow-laugh"),
+      studio("bride-smile"),
+    ],
+    gallery: [
+      studio("ceremony-sparkles"),
+      studio("couple-garlands"),
+      studio("thali-moment"),
+      studio("couple-yellow-laugh"),
+      studio("bride-smile"),
+      studio("couple-gold-saree"),
+      studio("bride-eyes"),
+      studio("album-spread-hall"),
+      studio("couple-window-02"),
+      studio("couple-laugh"),
     ],
   },
   {
@@ -221,27 +283,27 @@ export const CATEGORIES: Category[] = [
     text: "Conferences, company events, award nights, team portraits and corporate films.",
     intro:
       "Conferences, annual days, product launches, award nights and leadership portraits. We arrive with a run sheet, stay out of the programme's way, and hand over edited, colour-managed files — often the same week, so your communications team can use them while the event is still news.",
-    cover: unsplash("1540575467063-178a50c2df87", 1600),
+    cover: unsplash("1768396855390-0728fa9c21e1", 1600),
     strip: [
-      unsplash("1540575467063-178a50c2df87", 900),
-      unsplash("1517048676732-d65bc937f952", 900),
-      unsplash("1523580494863-6f3031224c94", 900),
-      unsplash("1573497019940-1c28c88b4f3e", 900),
-      unsplash("1551135049-8a33b5883817", 900),
+      unsplash("1768396855390-0728fa9c21e1", 900),
+      unsplash("1558008258-3256797b43f3", 900),
+      unsplash("1773828755374-0ee802d9f44b", 900),
+      unsplash("1762968274962-20c12e6e8ecd", 900),
+      unsplash("1571645163064-77faa9676a46", 900),
     ],
     gallery: [
-      unsplash("1540575467063-178a50c2df87", 900),
-      unsplash("1517048676732-d65bc937f952", 900),
-      unsplash("1523580494863-6f3031224c94", 900),
-      unsplash("1573497019940-1c28c88b4f3e", 900),
-      unsplash("1551135049-8a33b5883817", 900),
-      unsplash("1561489396-888724a1543d", 900),
-      unsplash("1541746972996-4e0b0f43e02a", 900),
-      unsplash("1500648767791-00dcc994a43e", 900),
-      unsplash("1531058020387-3be344556be6", 900),
-      unsplash("1557804506-669a67965ba0", 900),
-      unsplash("1573496358961-3c82861ab8f4", 900),
-      unsplash("1511578314322-379afb476865", 900),
+      unsplash("1768396855390-0728fa9c21e1", 900),
+      unsplash("1558008258-3256797b43f3", 900),
+      unsplash("1773828755374-0ee802d9f44b", 900),
+      unsplash("1762968274962-20c12e6e8ecd", 900),
+      unsplash("1571645163064-77faa9676a46", 900),
+      unsplash("1555725305-e823b44548de", 900),
+      unsplash("1565946590329-fc70903f0ba0", 900),
+      unsplash("1775113501533-4b28031f836f", 900),
+      unsplash("1775113586139-b583cc93517f", 900),
+      unsplash("1565946606128-949cfcbebd3e", 900),
+      unsplash("1770097317890-e98eb5515975", 900),
+      unsplash("1756900737286-af0daa63d40b", 900),
     ],
   },
   {
@@ -251,27 +313,27 @@ export const CATEGORIES: Category[] = [
     text: "Product shoots, brand films, reels and social content.",
     intro:
       "Product sets, brand films, reels and the social content that keeps them running. We shoot tethered so you can approve frames on the spot, and deliver in every crop your channels need — wide for the site, square for the feed, vertical for reels.",
-    cover: unsplash("1545242640-7c9e9cc07d23", 1600),
+    cover: unsplash("1760786933035-32da5ebb881c", 1600),
     strip: [
-      unsplash("1545242640-7c9e9cc07d23", 900),
-      unsplash("1497015289639-54688650d173", 900),
-      unsplash("1611149974482-764b0c2a211a", 900),
-      unsplash("1612544409025-e1f6a56c1152", 900),
-      unsplash("1603219225728-0c9e319d2373", 900),
+      unsplash("1760786933035-32da5ebb881c", 900),
+      unsplash("1668236543090-82eba5ee5976", 900),
+      unsplash("1758995116383-f51775896add", 900),
+      unsplash("1779518079974-cf5b467d3285", 900),
+      unsplash("1698657169196-29b4783810c2", 900),
     ],
     gallery: [
-      unsplash("1545242640-7c9e9cc07d23", 900),
-      unsplash("1497015289639-54688650d173", 900),
-      unsplash("1611149974482-764b0c2a211a", 900),
-      unsplash("1612544409025-e1f6a56c1152", 900),
-      unsplash("1603219225728-0c9e319d2373", 900),
-      unsplash("1617893604862-2462582254c0", 900),
-      unsplash("1594394489098-74ac04c0fc2e", 900),
-      unsplash("1631573577668-31fe3f2a01da", 900),
-      unsplash("1515634928627-2a4e0dae3ddf", 900),
-      unsplash("1655199153917-5f909ea93e99", 900),
-      unsplash("1535540878298-a155c6d065ef", 900),
-      unsplash("1611784728558-6c7d9b409cdf", 900),
+      unsplash("1760786933035-32da5ebb881c", 900),
+      unsplash("1668236543090-82eba5ee5976", 900),
+      unsplash("1758995116383-f51775896add", 900),
+      unsplash("1779518079974-cf5b467d3285", 900),
+      unsplash("1698657169196-29b4783810c2", 900),
+      unsplash("1694849789325-914b71ab4075", 900),
+      unsplash("1760786933027-fe2ad82957f9", 900),
+      unsplash("1760786933951-ce3791011d1e", 900),
+      unsplash("1683533678059-63c6a0e9e3ef", 900),
+      unsplash("1786222084052-fb6f27bfb135", 900),
+      unsplash("1698657169210-9d6ec3860dc4", 900),
+      unsplash("1616756351484-798f37bdffa0", 900),
     ],
   },
   {
@@ -281,24 +343,25 @@ export const CATEGORIES: Category[] = [
     text: "Soft portraits and candid family moments, from valaikappu to first birthdays.",
     intro:
       "Valaikappu, seemantham, naming days, first birthdays and the quiet maternity sessions before all of it. Smaller crew, softer light, and enough time that nobody feels rushed or posed into something they are not.",
-    cover: unsplash("1780329930345-19a7f25e5fc6", 1600),
+    cover: unsplash("1788067694844-7fb19b086568", 1600),
     strip: [
-      unsplash("1780329930345-19a7f25e5fc6", 900),
-      unsplash("1784815015307-a62b83f8b949", 900),
-      unsplash("1505932794465-147d1f1b2c97", 900),
-      unsplash("1769500809146-953b80aaa98e", 900),
-      unsplash("1745573673416-66e829644ae9", 900),
+      unsplash("1788067694849-91b88f7f4bc3", 900),
+      unsplash("1768657892271-df5dd727d053", 900),
+      unsplash("1780329935489-b7b4d5d834e4", 900),
+      unsplash("1729107748007-c59cfdcd1d2d", 900),
+      unsplash("1630305131239-c8df91783f10", 900),
     ],
     gallery: [
-      unsplash("1780329930345-19a7f25e5fc6", 900),
-      unsplash("1784815015307-a62b83f8b949", 900),
-      unsplash("1505932794465-147d1f1b2c97", 900),
-      unsplash("1769500809146-953b80aaa98e", 900),
-      unsplash("1745573673416-66e829644ae9", 900),
-      unsplash("1610173827043-9db50e0d8ef9", 900),
-      unsplash("1764286954620-28029fbae9b6", 900),
-      unsplash("1621801306185-8c0ccf9c8eb8", 900),
-      unsplash("1779475559689-a19f9c339352", 900),
+      unsplash("1788067694849-91b88f7f4bc3", 900),
+      unsplash("1768657892271-df5dd727d053", 900),
+      unsplash("1780329935489-b7b4d5d834e4", 900),
+      unsplash("1729107748007-c59cfdcd1d2d", 900),
+      unsplash("1630305131239-c8df91783f10", 900),
+      unsplash("1674279293147-4398a39b1847", 900),
+      unsplash("1788067694844-7fb19b086568", 900),
+      unsplash("1768657891708-b1500fc5ae78", 900),
+      unsplash("1780329926596-ab65a5c8f1d4", 900),
+      unsplash("1714595747121-7067706bc557", 900),
     ],
   },
   {
@@ -308,27 +371,29 @@ export const CATEGORIES: Category[] = [
     text: "Hand-designed, archival-printed albums — and album design for other studios.",
     intro:
       "Every album is laid out by hand, page by page, and proofed with you before it goes to print. Archival paper, lay-flat binding and a cover you choose. We also design and print albums for other studios on a white-label basis.",
-    cover: unsplash("1767790693955-bb886f16dce9", 1600),
+    cover: studioBig("album-spread-bride"),
     strip: [
-      unsplash("1767790693955-bb886f16dce9", 900),
-      unsplash("1769500810743-5e5dd4fd5848", 900),
-      unsplash("1630526720753-aa4e71acf67d", 900),
-      unsplash("1587271636175-90d58cdad458", 900),
-      unsplash("1741201864879-c5e7f81c98b0", 900),
+      studio("bride-green-silk"),
+      studio("bridal-jewellery"),
+      studio("bride-resting"),
+      studio("double-exposure"),
+      studio("bride-mono"),
     ],
     gallery: [
-      unsplash("1767790693955-bb886f16dce9", 900),
-      unsplash("1769500810743-5e5dd4fd5848", 900),
-      unsplash("1630526720753-aa4e71acf67d", 900),
-      unsplash("1587271636175-90d58cdad458", 900),
-      unsplash("1741201864879-c5e7f81c98b0", 900),
-      unsplash("1526392195523-1f40e4e78117", 900),
-      unsplash("1587271407850-8d438ca9fdf2", 900),
-      unsplash("1774814319627-6b105a4dbf03", 900),
-      unsplash("1702378154233-9b870ff8f1b3", 900),
+      studio("album-spread-bride"),
+      studio("album-spread-windows"),
+      studio("album-spread-hall"),
+      studio("wedding-rings"),
+      studio("double-exposure"),
+      studio("half-saree-01"),
+      studio("half-saree-02"),
+      studio("yellow-silk-01"),
+      studio("yellow-silk-02"),
+      studio("girl-red-lehenga"),
+      studio("maroon-gold-portrait"),
+      studio("bride-resting"),
     ],
-  },
-];
+  },];
 
 // The enquiry form's service drop-down and the home page's category bands both read this.
 export const SERVICES = CATEGORIES.map((c) => ({

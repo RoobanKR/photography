@@ -25,7 +25,7 @@ export default function ReviewCard({ review }: { review: Review }) {
   return (
     <figure className="flex h-full flex-col border border-white/12 bg-[#171717]/90 p-6 backdrop-blur-sm">
       <Stars rating={review.rating} />
-      <blockquote className="mt-5 flex-1 text-[13px] leading-[1.9] tracking-wide text-white/60">
+      <blockquote className="mt-5 flex-1 text-[13px] leading-[1.9] tracking-wide text-white">
         &ldquo;{review.text}&rdquo;
       </blockquote>
       <figcaption className="mt-6 border-t border-white/10 pt-4">
