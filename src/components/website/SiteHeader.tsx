@@ -46,11 +46,19 @@ export default function SiteHeader() {
         <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
           {/* --- top row: wordmark, socials, mobile menu button --- */}
           <div className={`flex items-center justify-between transition-all duration-500 ${scrolled ? "py-3" : "py-4 lg:py-6"}`}>
-            <Link href="/" className="flex max-w-[13rem] flex-col leading-none sm:max-w-none">
-              <span className="text-sm font-light leading-[1.35] tracking-[0.18em] text-[#deb7a6] sm:text-xl sm:tracking-[0.2em] lg:text-2xl">
-                {STUDIO.name}
+            <Link href="/" className="flex items-center gap-3 sm:gap-4">
+              {/* The mark is decoration next to the name, so it carries no alt text. */}
+              <img
+                src="/brand/mc-mark.png"
+                alt=""
+                className={`shrink-0 transition-all duration-500 ${scrolled ? "h-10 w-10 sm:h-12 sm:w-12" : "h-11 w-11 sm:h-16 sm:w-16"}`}
+              />
+              <span className="flex max-w-[11rem] flex-col leading-none sm:max-w-none">
+                <span className="text-sm font-light leading-[1.35] tracking-[0.18em] text-[#deb7a6] sm:text-xl sm:tracking-[0.2em] lg:text-2xl">
+                  {STUDIO.name}
+                </span>
+                <span className="mt-1.5 text-[8px] uppercase tracking-[0.4em] text-white/50 sm:tracking-[0.5em]">{STUDIO.tagline}</span>
               </span>
-              <span className="mt-1.5 text-[8px] uppercase tracking-[0.4em] text-white/50 sm:tracking-[0.5em]">{STUDIO.tagline}</span>
             </Link>
 
             <div className="hidden items-center gap-4 lg:flex">

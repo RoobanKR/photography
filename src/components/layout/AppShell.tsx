@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { STUDIO } from "@/components/website/content";
 import {
   BarChart3,
-  Aperture,
   CalendarCheck,
   CalendarDays,
   ChevronDown,
@@ -163,9 +162,9 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       >
         <div className={`flex h-12 items-center ${collapsed ? "justify-center" : "justify-between px-4"}`}>
           <Link href="/dashboard" className="flex items-center gap-2.5">
-            <div className="rounded-lg bg-gold-500 p-1.5 text-white shadow-sm shadow-gold-400/30">
-              <Aperture className="h-5 w-5" />
-            </div>
+            {/* The badge version: the mark sits on its own dark disc, so it reads
+                on the studio side's light theme as well as the dark one. */}
+            <img src="/brand/mc-badge.png" alt="" className="h-8 w-8 shrink-0" />
             {!collapsed && (
               <span className="font-serif text-sm leading-tight tracking-[0.12em] text-stone-800 dark:text-gold-300">
                 {STUDIO.short}

@@ -30,7 +30,11 @@ function Intro() {
       <div className="mx-auto grid max-w-[1400px] items-center gap-10 px-5 sm:px-10 lg:grid-cols-2 lg:gap-16">
         <div>
           <Reveal>
-            <p className={`${eyebrow} text-[#ffd645]`}>Welcome to {STUDIO.name}</p>
+            {/* Written out rather than using the shared `eyebrow`: this is the
+                page's opening line, so it runs a size or two above the rest. */}
+            <p className="text-[13px] font-light uppercase leading-[1.9] tracking-[0.4em] text-[#ffd645] sm:text-[15px] sm:tracking-[0.45em]">
+              Welcome to {STUDIO.name}
+            </p>
           </Reveal>
           <LetterHeading
             text="Wedding Photography & Cinematography"

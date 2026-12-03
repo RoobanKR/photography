@@ -375,8 +375,6 @@ export const PLAN_FEATURES: PlanGroup[] = [
     title: "After the event",
     items: [
       { label: "Edited photos", standard: "Edited photos in 3 weeks", premium: "Edited photos in 2 weeks" },
-      { label: "Online gallery with QR", standard: true, premium: true },
-      { label: "Face search in the gallery", standard: false, premium: true },
       { label: "Printed photo album", standard: false, premium: "Premium photo album" },
       { label: "Raw files on a drive", standard: false, premium: true },
     ],

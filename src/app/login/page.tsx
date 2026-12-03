@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion"; // Added AnimatePresence
-import { Eye, EyeOff, ArrowRight, Aperture, Sun, Moon, CheckCircle } from "lucide-react"; // Added CheckCircle
+import { Eye, EyeOff, ArrowRight, Sun, Moon, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -170,9 +170,7 @@ export default function LoginPage() {
               {/* Header / Logo & Theme Toggle */}
               <div className="flex items-center justify-between mb-8 lg:mb-0">
                 <Link href="/" className="flex items-center gap-3" title="Back to website">
-                  <div className="bg-gold-500 dark:bg-gold-300 text-white dark:text-ink-950 p-2 rounded-lg shadow-lg">
-                    <Aperture className="h-6 w-6" />
-                  </div>
+                  <img src="/brand/mc-badge.png" alt="" className="h-11 w-11 shrink-0" />
                   <span className="font-serif text-xl leading-tight tracking-[0.12em] text-ink-900 dark:text-gold-300 sm:text-2xl">
                     {STUDIO.short}
                   </span>

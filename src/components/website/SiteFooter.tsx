@@ -12,10 +12,10 @@ export default function SiteFooter() {
     <footer className="border-t border-white/10 bg-[#111111] py-16 text-white/60">
       <div className="mx-auto flex max-w-[1400px] flex-col items-center gap-8 px-5 text-center sm:px-10">
         <Link href="/">
-          <p className="mx-auto max-w-[16rem] text-xl font-light leading-[1.4] tracking-[0.18em] text-[#deb7a6] sm:max-w-none sm:text-2xl sm:tracking-[0.22em] lg:text-3xl lg:tracking-[0.25em]">
-            {STUDIO.name}
-          </p>
-          <p className="mt-3 text-[9px] uppercase tracking-[0.4em] sm:tracking-[0.5em]">{STUDIO.tagline}</p>
+          {/* The full lockup here, mark and script together — there is room for it,
+              and the studio name still appears in the line at the bottom. */}
+          <img src="/brand/mc-logo.png" alt={STUDIO.name} className="mx-auto w-[200px] sm:w-[240px]" />
+          <p className="mt-4 text-[9px] uppercase tracking-[0.4em] sm:tracking-[0.5em]">{STUDIO.tagline}</p>
         </Link>
 
         <nav className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-[10px] uppercase tracking-[0.35em]">
