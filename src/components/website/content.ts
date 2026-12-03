@@ -414,34 +414,55 @@ export const SERVICES = CATEGORIES.map((c) => ({
    not something the studio confirmed. Check every line against what is actually
    delivered before this page goes live — a tick here is a promise to a client. */
 export type PlanValue = boolean | string;
-export type PlanFeature = { label: string; standard: PlanValue; premium: PlanValue };
+export type PlanFeature = { label: string; standard: PlanValue; premium: PlanValue; luxury: PlanValue };
 export type PlanGroup = { title: string; items: PlanFeature[] };
 
 export const PLAN_FEATURES: PlanGroup[] = [
   {
     title: "On the day",
     items: [
-      { label: "Photographer", standard: "1 photographer", premium: "2 photographers" },
-      { label: "Cinematographer", standard: false, premium: "1 cinematographer" },
-      { label: "Traditional & candid photos", standard: true, premium: true },
-      { label: "Drone coverage", standard: false, premium: true },
-      { label: "Reception / second day cover", standard: false, premium: true },
+      { label: "Photographer", standard: "1 photographer", premium: "2 photographers", luxury: "3 photographers" },
+      { label: "Cinematographer", standard: false, premium: "1 cinematographer", luxury: "2 cinematographers" },
+      { label: "Traditional & candid photos", standard: true, premium: true, luxury: true },
+      { label: "Drone coverage", standard: false, premium: true, luxury: true },
+      {
+        label: "Reception / second day cover",
+        standard: false,
+        premium: true,
+        luxury: "Every function, start to finish",
+      },
+      { label: "Pre-wedding / engagement shoot", standard: false, premium: false, luxury: true },
     ],
   },
   {
     title: "Films",
     items: [
-      { label: "Teaser reel for social media", standard: true, premium: true },
-      { label: "Highlight film", standard: false, premium: true },
-      { label: "Full ceremony film", standard: false, premium: true },
+      { label: "Teaser reel for social media", standard: true, premium: true, luxury: true },
+      { label: "Highlight film", standard: false, premium: true, luxury: true },
+      { label: "Full ceremony film", standard: false, premium: true, luxury: true },
+      { label: "Vertical cuts for reels", standard: true, premium: true, luxury: true },
+      // What the Luxury package is actually for.
+      { label: "Documentary wedding film", standard: false, premium: false, luxury: true },
+      { label: "Live audio of vows & speeches", standard: false, premium: false, luxury: true },
     ],
   },
   {
     title: "After the event",
     items: [
-      { label: "Edited photos", standard: "Edited photos in 3 weeks", premium: "Edited photos in 2 weeks" },
-      { label: "Printed photo album", standard: false, premium: "Premium photo album" },
-      { label: "Raw files on a drive", standard: false, premium: true },
+      {
+        label: "Edited photos",
+        standard: "Edited photos in 3 weeks",
+        premium: "Edited photos in 2 weeks",
+        luxury: "Edited photos in 10 days",
+      },
+      {
+        label: "Printed photo album",
+        standard: false,
+        premium: "Premium photo album",
+        luxury: "Premium album + parents' copies",
+      },
+      { label: "Raw files on a drive", standard: true, premium: true, luxury: true },
+      { label: "Framed wall print", standard: false, premium: false, luxury: true },
     ],
   },
 ];
@@ -450,6 +471,7 @@ export const PLAN_FEATURES: PlanGroup[] = [
 export const PLANS = [
   { name: "Standard", text: "Single-day coverage", key: "standard" as const },
   { name: "Premium", text: "Wedding + reception", key: "premium" as const, featured: true },
+  { name: "Luxury", text: "Documentary coverage", key: "luxury" as const },
 ];
 
 /* ---------------- Reviews ----------------

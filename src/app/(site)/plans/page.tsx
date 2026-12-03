@@ -40,14 +40,16 @@ export default function PlansPage() {
         <div aria-hidden className="absolute inset-0 bg-[#141414]/40 sm:bg-[#141414]/55" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[#141414] via-transparent to-[#141414]" />
 
-        <div className="relative mx-auto max-w-[1200px] px-5 sm:px-10">
+        <div className="relative mx-auto max-w-[1340px] px-5 sm:px-10">
           {/* Stretched, not centred: both cards carry the same rows, so they should
               run to the same height and line up row for row. */}
-          <div className="mx-auto grid max-w-[880px] gap-8 md:grid-cols-2">
+          {/* Three packages: side by side once there is room for them, stacked
+              below that rather than squeezed into unreadable columns. */}
+          <div className="mx-auto grid max-w-[880px] gap-8 lg:max-w-none lg:grid-cols-3 lg:gap-6">
             {PLANS.map((plan, i) => (
               <Reveal key={plan.name} delay={i * 0.15} className="h-full">
                 <div
-                  className={`relative flex h-full flex-col border px-7 py-12 backdrop-blur-sm sm:px-9 ${
+                  className={`relative flex h-full flex-col border px-7 py-12 backdrop-blur-sm sm:px-9 lg:px-7 ${
                     plan.featured ? "border-[#ffd645]/70 bg-[#141414]/90" : "border-white/12 bg-[#141414]/85"
                   }`}
                 >
