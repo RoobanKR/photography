@@ -1,22 +1,35 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useReducer, useRef, useState, type ReactNode } from "react";
 
 /* A row of photos (or review cards) that drifts sideways on its own.
 
-   Hold a finger — or press a mouse button — anywhere on the row and that row
-   stops where it is. Let go and it carries on from the same spot. Only the row
-   under the finger stops: every other row on the page keeps drifting, because
-   the held state lives in this component and the listener that clears it is
-   attached only while this row is the one being held.
+   On a phone the row is a switch. Tap it and it stops — under your finger and
+   after you lift it. Tap the same row again and it carries on from where it
+   stopped. Only ever one row is stopped: tapping a second row lets the first
+   one go, and scrolling a stopped row off the screen lets it go too, so the
+   page is never left with frozen rows behind you. A swipe that scrolls the
+   page is not a tap and stops nothing.
 
-   The row is NOT a scroller: a touch does not drag the photos, it only holds
-   them still, and a swipe up or down scrolls the page as it would anywhere
-   else. Holding also selects nothing — no highlighted text, no dragged image,
-   no long-press image menu.
+   On a desktop nothing changed: the row pauses while the pointer rests on it
+   (that rule is in globals.css) or while a mouse button is held down.
+
+   The row is not a scroller — a touch never drags the photos sideways — and
+   holding one selects no text and picks up no image.
 
    `children` must be the same run of items twice: the track slides by exactly
    half its width and then starts again, so the loop never shows a seam. */
+
+/* Which row is currently stopped, shared by every row on the page. A module
+   variable rather than context: the rows are scattered across the page and
+   only ever need this one fact about each other. */
+let stoppedRow: string | null = null;
+const watchers = new Set<() => void>();
+function stopRow(row: string | null) {
+  stoppedRow = row;
+  watchers.forEach((tell) => tell());
+}
+
 export default function DriftRow({
   children,
   speed = 30,
@@ -31,9 +44,26 @@ export default function DriftRow({
   className?: string;
   innerClassName?: string;
 }) {
+  const box = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
-  const [held, setHeld] = useState(false);
+  const start = useRef<{ x: number; y: number } | null>(null);
+  /* This row's name in the shared value above — React hands each row its own,
+     and the same one on the server and in the browser. */
+  const me = useId();
+
+  const [, bump] = useReducer((n: number) => n + 1, 0);
+  const [pressed, setPressed] = useState(false);
   const [seconds, setSeconds] = useState(70);
+
+  const stopped = stoppedRow === me;
+
+  // Re-render this row whenever the shared "which row is stopped" value changes.
+  useEffect(() => {
+    watchers.add(bump);
+    return () => {
+      watchers.delete(bump);
+    };
+  }, []);
 
   /* One loop is half the track. Timing it from the real width keeps every row
      moving at the same speed whether it holds five photos or twenty-four, and
@@ -51,30 +81,82 @@ export default function DriftRow({
     return () => observer.disconnect();
   }, [speed]);
 
-  /* While this row is held, watch for the finger coming up anywhere — it may
-     well leave the screen outside the row. The listener goes away with the
-     hold, so one row's release can never resume another's. */
+  /* While a finger or a button is down on this row, wait for it to come up —
+     it may well leave the screen outside the row. A finger that barely moved
+     was a tap, and a tap toggles this row; a finger that travelled was the
+     page being scrolled, and that leaves nothing stopped. The browser fires
+     pointercancel the moment it takes the gesture over for scrolling, which
+     is the clearest signal of all that it was not a tap. */
   useEffect(() => {
-    if (!held) return;
-    const release = () => setHeld(false);
-    window.addEventListener("pointerup", release);
-    window.addEventListener("pointercancel", release);
-    window.addEventListener("touchend", release);
-    window.addEventListener("touchcancel", release);
-    return () => {
-      window.removeEventListener("pointerup", release);
-      window.removeEventListener("pointercancel", release);
-      window.removeEventListener("touchend", release);
-      window.removeEventListener("touchcancel", release);
+    if (!pressed) return;
+
+    /* Tap-to-stop is for phones and tablets, where a finger is how the page
+       is read. A laptop keeps the hover behaviour it has had all along, so a
+       click never leaves a row stopped. */
+    const finish = (tapped: boolean) => {
+      setPressed(false);
+      start.current = null;
+      if (!window.matchMedia("(hover: none) and (pointer: coarse)").matches) return;
+      if (!tapped) {
+        if (stopped) stopRow(null);
+        return;
+      }
+      stopRow(stopped ? null : me);
     };
-  }, [held]);
+
+    const up = (e: PointerEvent) => {
+      const from = start.current;
+      const moved = from ? Math.hypot(e.clientX - from.x, e.clientY - from.y) : 0;
+      finish(moved < 10);
+    };
+    const cancel = () => finish(false);
+
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", cancel);
+    window.addEventListener("touchcancel", cancel);
+    return () => {
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", cancel);
+      window.removeEventListener("touchcancel", cancel);
+    };
+  }, [pressed, stopped, me]);
+
+  /* Scroll a stopped row off the screen and it starts again by itself, so you
+     never have to come back and tap it a second time. The observer is only the
+     prompt to look: where the row is now is read off the page at that moment,
+     because the first word an observer gives can describe where things were
+     a scroll ago, and a row still on the screen must not be let go. */
+  useEffect(() => {
+    const el = box.current;
+    if (!stopped || !el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) return;
+        const seat = el.getBoundingClientRect();
+        if (seat.bottom > 0 && seat.top < window.innerHeight) return;
+        stopRow(null);
+      },
+      { threshold: 0 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [stopped]);
 
   return (
-    <div className={`site-drift overflow-hidden ${className}`} onPointerDown={() => setHeld(true)}>
+    <div
+      ref={box}
+      className={`site-drift overflow-hidden ${className}`}
+      onPointerDown={(e) => {
+        start.current = { x: e.clientX, y: e.clientY };
+        setPressed(true);
+      }}
+    >
       <div
         ref={track}
         style={{ animationDuration: `${seconds}s` }}
-        className={`flex w-max ${reverse ? "site-strip-reverse" : "site-strip"} ${held ? "is-held" : ""} ${innerClassName}`}
+        className={`flex w-max ${reverse ? "site-strip-reverse" : "site-strip"} ${
+          pressed || stopped ? "is-held" : ""
+        } ${innerClassName}`}
       >
         {children}
       </div>
