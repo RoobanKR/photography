@@ -8,7 +8,18 @@ import { EASE } from "@/components/website/theme";
 
 /* A mosaic of photos that opens into a full-screen lightbox. Used by the
    portfolio category pages and by the home page's photography band. */
-export default function PhotoGrid({ images, columns = 3 }: { images: string[]; columns?: 2 | 3 }) {
+export default function PhotoGrid({
+  images,
+  columns = 3,
+  alt = "Photograph",
+}: {
+  images: string[];
+  columns?: 2 | 3;
+  /* What this set of photos is of, e.g. "Wedding photography in Coimbatore".
+     It becomes each cell's alt text, which is what image search reads and
+     what a screen reader says. */
+  alt?: string;
+}) {
   const [open, setOpen] = useState<number | null>(null);
 
   useEffect(() => {
@@ -39,7 +50,7 @@ export default function PhotoGrid({ images, columns = 3 }: { images: string[]; c
           >
             <img
               src={src}
-              alt={`Photo ${i + 1}`}
+              alt={`${alt} — photo ${i + 1}`}
               loading="lazy"
               className={`aspect-[3/4] h-full w-full object-cover transition-all duration-[1.2s] ease-out group-hover:scale-110 group-hover:brightness-75 ${
                 i % 5 === 0 ? "md:aspect-auto" : ""

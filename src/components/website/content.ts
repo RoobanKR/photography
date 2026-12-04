@@ -31,6 +31,17 @@ const studioBig = (name: string) => `/studio/${name}-w2000.jpg`;
 export const fullSize = (src: string) =>
   src.includes("w=900") ? src.replace("w=900", "w=2000") : src.replace("-w900.jpg", "-w2000.jpg");
 
+/* The address the site is served from. Everything canonical — the <link rel=
+   canonical> on every page, the sitemap, the Open Graph URLs, the structured
+   data — is built from this, so a search engine is told one address for each
+   page instead of finding the same page under several. Override it with
+   NEXT_PUBLIC_SITE_URL when the site runs somewhere else (a staging host).
+   No trailing slash. */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://themomentscapturingphotography.in").replace(
+  /\/$/,
+  "",
+);
+
 export const STUDIO = {
   name: "Moments Capturing Photography",
   // Short form for tight spots: the studio sidebar and the login wordmark.
@@ -39,10 +50,40 @@ export const STUDIO = {
   phone: "+91 79049 87386",
   whatsapp: "917904987386", // country code + number, no spaces
   email: "hello@momentscapturing.com",
-  location: "Available across India",
+  // Where the studio is based, and how far it travels. The city is in here
+  // rather than only in the page copy because the structured data, the page
+  // titles and the Google listing all have to agree on it.
+  city: "Coimbatore",
+  region: "Tamil Nadu",
+  country: "IN",
+  location: "Coimbatore, Tamil Nadu · available across India",
+  // From the studio's own Google Maps listing (GOOGLE_REVIEW_URL below).
+  geo: { lat: 11.0074278, lng: 77.0285422 },
   instagram: "https://www.instagram.com/momentscapturing.in",
   facebook: "https://www.facebook.com/share/1CHDJHBAA1/",
 };
+
+/* What people type into Google to find a studio like this one. Used for the
+   keywords meta and, more importantly, as the list to write real page titles
+   and copy against — a keywords tag alone counts for nothing. */
+export const SEO_KEYWORDS = [
+  "Moments Capturing Photography",
+  "Moments Capturing Photography Coimbatore",
+  "Moments Capturing",
+  "Coimbatore photography",
+  "photographers in Coimbatore",
+  "wedding photography Coimbatore",
+  "wedding photographers in Coimbatore",
+  "candid wedding photography Coimbatore",
+  "documentary wedding films Coimbatore",
+  "wedding videography Coimbatore",
+  "pre wedding shoot Coimbatore",
+  "baby shower photography Coimbatore",
+  "maternity photoshoot Coimbatore",
+  "corporate photographers Coimbatore",
+  "wedding album design Coimbatore",
+  "Tamil Nadu wedding photographer",
+];
 
 /* ---------------- Navigation ----------------
    Mirrors the base site: a centred row of pages with one drop-down under

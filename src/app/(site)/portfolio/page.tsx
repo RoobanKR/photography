@@ -7,8 +7,11 @@ import { CATEGORIES, PARALLAX_BACKDROP } from "@/components/website/content";
 import { Reveal } from "@/components/website/effects";
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "Wedding, candid films, corporate, maternity and album work from the studio.",
+  title: "Photography Portfolio",
+  description:
+    "Wedding photography, candid and documentary films, couple shoots, maternity and baby showers, " +
+    "corporate and commercial work, and premium albums — photographed in Coimbatore and across Tamil Nadu.",
+  alternates: { canonical: "/portfolio" },
 };
 
 export default function PortfolioIndexPage() {

@@ -8,8 +8,11 @@ import { Reveal } from "@/components/website/effects";
 import { eyebrow } from "@/components/website/theme";
 
 export const metadata: Metadata = {
-  title: "Pricing plans",
-  description: "Two coverage packages, compared line by line, from single-day cover to a full wedding and reception.",
+  title: "Wedding Photography Packages & Prices",
+  description:
+    "Three wedding photography packages compared line by line — Standard, Premium and Luxury — from " +
+    "single-day cover to full documentary coverage of the wedding and reception in Coimbatore.",
+  alternates: { canonical: "/plans" },
 };
 
 export default function PlansPage() {

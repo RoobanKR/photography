@@ -7,8 +7,11 @@ import { Reveal } from "@/components/website/effects";
 import { eyebrow } from "@/components/website/theme";
 
 export const metadata: Metadata = {
-  title: "Book now",
-  description: `Check availability with ${STUDIO.name} and get a customised quote for your shoot.`,
+  title: "Book a Photographer",
+  description:
+    `Check your date with ${STUDIO.name} in ${STUDIO.city} and get a customised quote the same day. ` +
+    `Call ${STUDIO.phone} or send the enquiry form.`,
+  alternates: { canonical: "/book" },
 };
 
 export default function BookPage() {

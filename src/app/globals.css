@@ -236,6 +236,14 @@
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+@keyframes site-strip {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes site-strip-reverse {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
 @keyframes site-grain {
   0%, 100% { transform: translate(0, 0); }
   25% { transform: translate(-3%, 2%); }
@@ -251,20 +259,32 @@
 .site-bokeh { animation: site-bokeh var(--bokeh-duration, 14s) ease-in-out infinite; }
 .site-marquee { animation: site-marquee 40s linear infinite; }
 /* Photo strips in the services section drift sideways, and stop when hovered */
-/* The drifting rows (photo strips, reviews) are real horizontal scrollers now,
-   so a swipe gets the browser's own momentum. These only hide the scrollbar and
-   keep a sideways flick from triggering the browser's back gesture; the drift
-   itself lives in DriftRow.tsx. */
-.site-drift {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  overscroll-behavior-x: contain;
+/* The drifting rows: photo strips and the reviews row. They slide by transform
+   and stop dead while a finger or a mouse button is held on them — DriftRow.tsx
+   puts .is-held on the one row being held, so the others carry on. */
+.site-strip { animation: site-strip 70s linear infinite; }
+.site-strip-reverse { animation: site-strip-reverse 70s linear infinite; }
+.site-strip.is-held, .site-strip-reverse.is-held { animation-play-state: paused; }
+/* Pause on hover only where there is a real pointer. On a touch screen a tap
+   leaves the element "hovered" with no mouseleave to follow, which would stop
+   the row for good. */
+@media (hover: hover) and (pointer: fine) {
+  .site-strip:hover, .site-strip-reverse:hover { animation-play-state: paused; }
 }
-.site-drift::-webkit-scrollbar { display: none; }
+/* Holding a photo should hold the row still and nothing else: no highlighted
+   text, no dragged image, no long-press image menu. */
+.site-drift {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.site-drift img { -webkit-user-drag: none; }
 .site-grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
   animation: site-grain 1.2s steps(4) infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .site-kenburns, .site-bokeh, .site-marquee, .site-grain { animation: none; }
+  .site-kenburns, .site-bokeh, .site-marquee, .site-grain,
+  .site-strip, .site-strip-reverse { animation: none; }
 }
+

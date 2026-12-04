@@ -1,100 +1,83 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
-/* A row that drifts sideways on its own and can also be swiped.
+/* A row of photos (or review cards) that drifts sideways on its own.
 
-   The track is a real horizontal scroller rather than a CSS transform, so a
-   touch behaves the way a phone's touch should: flick it and let go and the
-   browser carries it on with its own momentum, instead of stopping dead the
-   moment the finger leaves the glass. The drift waits a couple of seconds
-   after you stop and then picks up from wherever you left it.
+   Hold a finger — or press a mouse button — anywhere on the row and that row
+   stops where it is. Let go and it carries on from the same spot. Only the row
+   under the finger stops: every other row on the page keeps drifting, because
+   the held state lives in this component and the listener that clears it is
+   attached only while this row is the one being held.
 
-   `children` must be the same run of items TWICE: the drift wraps by half the
-   track, so one copy slides in behind the other and the loop never shows a
-   seam. Half the track also has to be wider than the screen for that to hold,
-   which is what the `copies` sums in FilmStrip and the reviews row are for. */
+   The row is NOT a scroller: a touch does not drag the photos, it only holds
+   them still, and a swipe up or down scrolls the page as it would anywhere
+   else. Holding also selects nothing — no highlighted text, no dragged image,
+   no long-press image menu.
+
+   `children` must be the same run of items twice: the track slides by exactly
+   half its width and then starts again, so the loop never shows a seam. */
 export default function DriftRow({
   children,
-  speed = 0.35,
+  speed = 30,
   reverse = false,
   className = "",
   innerClassName = "",
 }: {
   children: ReactNode;
+  /** Pixels per second, so a long row and a short one drift at the same pace. */
   speed?: number;
   reverse?: boolean;
   className?: string;
   innerClassName?: string;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const [held, setHeld] = useState(false);
+  const [seconds, setSeconds] = useState(70);
 
-  useEffect(() => {
-    const el = ref.current;
+  /* One loop is half the track. Timing it from the real width keeps every row
+     moving at the same speed whether it holds five photos or twenty-four, and
+     a resize (or a late-loading photo) re-times it. */
+  useLayoutEffect(() => {
+    const el = track.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    // Reverse rows start one copy in, so there is track to the left of them.
-    let pos = reverse ? el.scrollWidth / 2 : 0;
-    el.scrollLeft = pos;
-
-    let hovering = false;
-    let holding = false;
-    let userUntil = 0;
-    let frame = 0;
-
-    const step = () => {
-      frame = requestAnimationFrame(step);
+    const measure = () => {
       const loop = el.scrollWidth / 2;
-      if (loop < 1) return;
-
-      /* Anything that moved the scroller other than us — a drag, a flick still
-         gliding, a trackpad, the keyboard — wins: take its position as the new
-         truth and keep out of the way until it settles. Touching scrollLeft
-         mid-flick would kill the momentum. */
-      if (Math.abs(el.scrollLeft - pos) > 1.5) {
-        pos = el.scrollLeft;
-        userUntil = performance.now() + 2000;
-      }
-      if (hovering || holding || performance.now() < userUntil) return;
-
-      pos += reverse ? -speed : speed;
-      if (pos >= loop) pos -= loop;
-      if (pos <= 0) pos += loop;
-      el.scrollLeft = pos;
+      if (loop > 0) setSeconds(loop / speed);
     };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [speed]);
 
-    const onEnter = () => (hovering = true);
-    const onLeave = () => (hovering = false);
-    const onDown = () => (holding = true);
-    const onUp = () => {
-      holding = false;
-      // Let the fling run itself out before the drift takes over again.
-      userUntil = performance.now() + 2000;
-    };
-
-    el.addEventListener("mouseenter", onEnter);
-    el.addEventListener("mouseleave", onLeave);
-    el.addEventListener("pointerdown", onDown);
-    window.addEventListener("pointerup", onUp);
-    el.addEventListener("touchstart", onDown, { passive: true });
-    window.addEventListener("touchend", onUp, { passive: true });
-
-    frame = requestAnimationFrame(step);
+  /* While this row is held, watch for the finger coming up anywhere — it may
+     well leave the screen outside the row. The listener goes away with the
+     hold, so one row's release can never resume another's. */
+  useEffect(() => {
+    if (!held) return;
+    const release = () => setHeld(false);
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
+    window.addEventListener("touchend", release);
+    window.addEventListener("touchcancel", release);
     return () => {
-      cancelAnimationFrame(frame);
-      el.removeEventListener("mouseenter", onEnter);
-      el.removeEventListener("mouseleave", onLeave);
-      el.removeEventListener("pointerdown", onDown);
-      window.removeEventListener("pointerup", onUp);
-      el.removeEventListener("touchstart", onDown);
-      window.removeEventListener("touchend", onUp);
+      window.removeEventListener("pointerup", release);
+      window.removeEventListener("pointercancel", release);
+      window.removeEventListener("touchend", release);
+      window.removeEventListener("touchcancel", release);
     };
-  }, [reverse, speed]);
+  }, [held]);
 
   return (
-    <div ref={ref} className={`site-drift overflow-x-auto overflow-y-hidden ${className}`}>
-      <div className={`flex w-max ${innerClassName}`}>{children}</div>
+    <div className={`site-drift overflow-hidden ${className}`} onPointerDown={() => setHeld(true)}>
+      <div
+        ref={track}
+        style={{ animationDuration: `${seconds}s` }}
+        className={`flex w-max ${reverse ? "site-strip-reverse" : "site-strip"} ${held ? "is-held" : ""} ${innerClassName}`}
+      >
+        {children}
+      </div>
     </div>
   );
 }

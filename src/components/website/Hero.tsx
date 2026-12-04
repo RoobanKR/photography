@@ -41,7 +41,11 @@ export default function Hero() {
               one the viewport matches is ever downloaded. */}
           <picture>
             {slide.imageMobile && <source media="(max-width: 639px)" srcSet={slide.imageMobile} />}
-            <img src={slide.image} alt="" className="site-kenburns h-full w-full object-cover" />
+            <img
+              src={slide.image}
+              alt={`${slide.title} photographed by ${STUDIO.name} in ${STUDIO.city}`}
+              className="site-kenburns h-full w-full object-cover"
+            />
           </picture>
         </motion.div>
       </AnimatePresence>
@@ -57,7 +61,7 @@ export default function Hero() {
             {/* Title first — the small spaced line that used to sit above it is gone,
                 so each slide is the name of the service and the one line under it. */}
             <LetterHeading
-              as="h1"
+              as="h2"
               text={slide.title}
               className="text-4xl font-light uppercase tracking-[0.15em] sm:text-7xl sm:tracking-[0.25em] lg:text-8xl"
             />

@@ -6,8 +6,10 @@ import { Reveal, RevealImage } from "@/components/website/effects";
 import { eyebrow } from "@/components/website/theme";
 
 export const metadata: Metadata = {
-  title: "Wedding stories",
-  description: "A few of the couples who let us be part of their day.",
+  title: "Real Wedding Stories",
+  description:
+    "Weddings, receptions and pre-wedding shoots photographed across Coimbatore, Madurai, Chennai and Ooty.",
+  alternates: { canonical: "/stories" },
 };
 
 export default function StoriesPage() {
@@ -29,7 +31,7 @@ export default function StoriesPage() {
                   <div className="-mx-5 overflow-hidden sm:mx-0">
                     <RevealImage
                       src={story.image}
-                      alt={story.names}
+                      alt={`${story.names} — ${story.place}`}
                       className="aspect-[4/3] w-full"
                       imgClassName="transition-transform duration-[1.6s] ease-out group-hover:scale-110"
                     />

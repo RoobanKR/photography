@@ -6,8 +6,11 @@ import { Counter, LetterHeading, Reveal, RevealImage } from "@/components/websit
 import { display, eyebrow } from "@/components/website/theme";
 
 export const metadata: Metadata = {
-  title: "About us",
-  description: `${STUDIO.name} is a photography and film studio covering weddings, corporate work and family events across India.`,
+  title: "About the Studio",
+  description:
+    `${STUDIO.name} is a wedding photography and film studio based in ${STUDIO.city}, ${STUDIO.region}, ` +
+    "covering weddings, corporate work and family events across India.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
@@ -24,10 +27,10 @@ export default function AboutPage() {
       <section className="py-16 sm:py-24">
         <div className="mx-auto grid max-w-[1400px] items-center gap-10 px-5 sm:px-10 lg:grid-cols-2 lg:gap-16">
           <div className="relative -mx-5 order-2 h-[420px] sm:mx-0 sm:h-[560px] lg:order-1">
-            <RevealImage src={INTRO_IMAGE} alt="Wedding couple" className="absolute left-0 top-0 h-[80%] w-full sm:w-[72%]" />
+            <RevealImage src={INTRO_IMAGE} alt={`Wedding couple photographed by ${STUDIO.name} in ${STUDIO.city}`} className="absolute left-0 top-0 h-[80%] w-full sm:w-[72%]" />
             <RevealImage
               src={PORTFOLIO[0]}
-              alt="Bride portrait"
+              alt={`Bridal portrait by ${STUDIO.name}, ${STUDIO.city}`}
               className="absolute bottom-0 right-0 h-[52%] w-[46%] border-[10px] border-[#141414]"
             />
           </div>

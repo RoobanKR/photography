@@ -40,6 +40,22 @@ export default function SiteFooter() {
           </FooterSocial>
         </div>
 
+        {/* Name, place and phone, spelled exactly as they are on the studio's
+            Google listing. Search engines match the three against each other to
+            decide a local business is real, so change them in all three places
+            at once or not at all. */}
+        <address className="max-w-xl text-xs not-italic leading-relaxed">
+          {STUDIO.name} — wedding photography and films in {STUDIO.city}, {STUDIO.region}. Available across India.
+          <br />
+          <a href={`tel:${STUDIO.phone.replace(/\s/g, "")}`} className="hover:text-white">
+            {STUDIO.phone}
+          </a>
+          {" · "}
+          <a href={`mailto:${STUDIO.email}`} className="hover:text-white">
+            {STUDIO.email}
+          </a>
+        </address>
+
         <p className="text-xs">
           © {new Date().getFullYear()} {STUDIO.name}. All rights reserved.
         </p>

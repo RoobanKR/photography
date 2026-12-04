@@ -6,7 +6,7 @@ import PageHeader from "@/components/website/PageHeader";
 import PhotoGrid from "@/components/website/PhotoGrid";
 import FilmStrip from "@/components/website/FilmStrip";
 import CtaBand from "@/components/website/CtaBand";
-import { CATEGORIES } from "@/components/website/content";
+import { CATEGORIES, STUDIO } from "@/components/website/content";
 import { Reveal } from "@/components/website/effects";
 import { eyebrow } from "@/components/website/theme";
 
@@ -20,7 +20,19 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { category: slug } = await params;
   const category = CATEGORIES.find((c) => c.slug === slug);
   if (!category) return { title: "Portfolio" };
-  return { title: category.title, description: category.text };
+  /* Each category is its own page in search: the service, then the city — the
+     way people type it ("candid wedding photography Coimbatore"). */
+  return {
+    title: `${category.title} in ${STUDIO.city}`,
+    description: `${category.text} ${STUDIO.name}, ${STUDIO.city}, ${STUDIO.region}.`,
+    alternates: { canonical: `/portfolio/${category.slug}` },
+    openGraph: {
+      title: `${category.title} in ${STUDIO.city} | ${STUDIO.name}`,
+      description: category.text,
+      url: `/portfolio/${category.slug}`,
+      images: [{ url: category.cover, alt: `${category.title} by ${STUDIO.name}` }],
+    },
+  };
 }
 
 export default async function CategoryPage({ params }: { params: Promise<Params> }) {
@@ -36,7 +48,7 @@ export default async function CategoryPage({ params }: { params: Promise<Params>
 
       <section className="bg-[#141414] py-14 sm:py-20">
         <div className="mx-auto max-w-[1300px] px-5 sm:px-10">
-          <PhotoGrid images={category.gallery} />
+          <PhotoGrid images={category.gallery} alt={`${category.title} in ${STUDIO.city}`} />
         </div>
 
         <div className="mt-14 text-center">

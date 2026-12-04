@@ -1,8 +1,8 @@
 import DriftRow from "@/components/website/DriftRow";
 
 /* The base site's signature band: a full-bleed row of photos at one height,
-   uneven widths and 1px gaps, drifting sideways on its own — and swipeable,
-   with the phone's own momentum, since DriftRow is a real scroller. */
+   uneven widths and 1px gaps, drifting sideways on its own. Hold a finger on
+   one and that row stops until you let go; the other rows keep going. */
 
 // Mixed shapes give the strip its uneven, justified rhythm — but all of them
 // upright now, since the photographs are portrait and a wide cell would crop

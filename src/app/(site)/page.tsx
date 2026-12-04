@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Hero from "@/components/website/Hero";
@@ -9,10 +10,29 @@ import { CATEGORIES, COUNTERS, GOOGLE_REVIEW_URL, INTRO_IMAGE, MARQUEE, PORTFOLI
 import { Counter, LetterHeading, Reveal, RevealImage } from "@/components/website/effects";
 import { display, eyebrow, goldButton, outlineButton } from "@/components/website/theme";
 
+/* The home page carries the words people actually search for — the studio's
+   name, the city, and what it does — in the title and the first paragraph,
+   not only in a meta tag. */
+export const metadata: Metadata = {
+  title: `Wedding Photographers in ${STUDIO.city} | ${STUDIO.name}`,
+  description:
+    `${STUDIO.name} — candid and traditional wedding photography, documentary wedding films, ` +
+    `pre-wedding shoots, baby showers and corporate coverage in ${STUDIO.city}, ${STUDIO.region}. ` +
+    `Call ${STUDIO.phone} to check your date.`,
+  alternates: { canonical: "/" },
+};
+
 export default function HomePage() {
   return (
     <>
       <Hero />
+
+      {/* The page's one real heading. It is read out by screen readers and by
+          search engines, and it says what this page is — the hero's own word
+          changes with every slide, so it cannot do that job. */}
+      <h1 className="sr-only">
+        {STUDIO.name} — wedding photographers in {STUDIO.city}, {STUDIO.region}
+      </h1>
       <Intro />
       <Marquee />
       <CategoryBands />
@@ -43,8 +63,10 @@ function Intro() {
           />
           <Reveal delay={0.3}>
             <p className="mt-8 max-w-xl text-base leading-[2] tracking-wide text-white/55">
-              We are a team of photographers and filmmakers who believe the best pictures are the ones you feel. We stay quiet,
-              watch closely and capture your day as it truly happened — the laughter, the nerves and the little moments in between.
+              We are a team of photographers and filmmakers in {STUDIO.city} who believe the best pictures are the ones you
+              feel. We stay quiet, watch closely and capture your day as it truly happened — the laughter, the nerves and the
+              little moments in between. Weddings, receptions and family milestones across {STUDIO.region} and the rest of
+              India.
             </p>
           </Reveal>
           <Reveal delay={0.45}>
@@ -59,10 +81,10 @@ function Intro() {
         </div>
 
         <div className="relative -mx-5 h-[420px] sm:mx-0 sm:h-[560px]">
-          <RevealImage src={INTRO_IMAGE} alt="Wedding couple" className="absolute right-0 top-0 h-[80%] w-full sm:w-[72%]" />
+          <RevealImage src={INTRO_IMAGE} alt={`Wedding couple photographed by ${STUDIO.name} in ${STUDIO.city}`} className="absolute right-0 top-0 h-[80%] w-full sm:w-[72%]" />
           <RevealImage
             src={PORTFOLIO[0]}
-            alt="Bride portrait"
+            alt={`Bridal portrait by ${STUDIO.name}, ${STUDIO.city}`}
             className="absolute bottom-0 left-0 h-[52%] w-[46%] border-[10px] border-[#141414]"
           />
         </div>
@@ -190,7 +212,7 @@ function ReviewsTeaser() {
       {/* Full-bleed, so cards run off both edges rather than stopping at the gutter.
           Same scroller as the photo strips, so a swipe carries on after the
           finger leaves — just drifting a little quicker. */}
-      <DriftRow className="mt-12" innerClassName="items-stretch gap-5" speed={0.5}>
+      <DriftRow className="mt-12" innerClassName="items-stretch gap-5" speed={45}>
         {track.map((review, i) => (
           <div key={i} className="w-[260px] shrink-0 sm:w-[300px]" aria-hidden={i >= REVIEWS.length}>
             <ReviewCard review={review} />
@@ -229,7 +251,7 @@ function StoriesTeaser() {
                 <div className="overflow-hidden">
                   <RevealImage
                     src={story.image}
-                    alt={story.names}
+                    alt={`${story.names} — ${story.place}`}
                     className="aspect-[4/5] w-full"
                     imgClassName="transition-transform duration-[1.6s] ease-out group-hover:scale-110"
                   />

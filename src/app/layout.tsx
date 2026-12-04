@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Geist, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
+import { SITE_URL } from "@/components/website/content";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -36,6 +37,10 @@ const josefin = localFont({
 });
 
 export const metadata: Metadata = {
+  /* Every relative URL in any page's metadata — canonicals, Open Graph images,
+     the sitemap's links — is resolved against this, so each page is published
+     under one address instead of several. */
+  metadataBase: new URL(SITE_URL),
   title: "Moments Capturing Photography — Studio",
   description: "Photography studio management and client galleries",
 };
@@ -46,7 +51,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${cormorant.variable} ${josefin.variable} antialiased`}
       >

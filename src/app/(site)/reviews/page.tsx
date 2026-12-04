@@ -8,8 +8,9 @@ import { Reveal } from "@/components/website/effects";
 import { eyebrow, goldButton } from "@/components/website/theme";
 
 export const metadata: Metadata = {
-  title: "Reviews",
-  description: `What couples and families say after working with ${STUDIO.name}.`,
+  title: "Client Reviews",
+  description: `What couples and families in ${STUDIO.city} say after working with ${STUDIO.name}.`,
+  alternates: { canonical: "/reviews" },
 };
 
 export default function ReviewsPage() {
