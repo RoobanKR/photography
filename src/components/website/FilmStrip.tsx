@@ -1,5 +1,8 @@
+import DriftRow from "@/components/website/DriftRow";
+
 /* The base site's signature band: a full-bleed row of photos at one height,
-   uneven widths and 1px gaps, drifting sideways on its own. */
+   uneven widths and 1px gaps, drifting sideways on its own — and swipeable,
+   with the phone's own momentum, since DriftRow is a real scroller. */
 
 // Mixed shapes give the strip its uneven, justified rhythm — but all of them
 // upright now, since the photographs are portrait and a wide cell would crop
@@ -7,29 +10,32 @@
 const STRIP_ASPECTS = ["3/4", "4/5", "2/3", "4/5", "3/4"];
 
 export default function FilmStrip({ images, reverse = false }: { images: string[]; reverse?: boolean }) {
-  // One half of the track has to be wider than the viewport for the loop to be
-  // seamless, so the photo set is repeated before the track is doubled.
-  const half = [...images, ...images, ...images];
-  const track = [...half, ...half];
+  /* Half the track has to be wider than the screen for the loop to be seamless.
+     A short set is repeated more often than a long one to get there, and the
+     whole run is then doubled — that second copy is what the loop wraps onto. */
+  const copies = Math.max(2, Math.ceil(14 / Math.max(images.length, 1)));
+  const run = Array.from({ length: copies }, () => images).flat();
+  const track = [...run, ...run];
 
   return (
-    <div className="overflow-hidden">
-      <div className={`flex w-max gap-px ${reverse ? "site-strip-reverse" : "site-strip"}`}>
-        {track.map((image, i) => (
-          <div
-            key={i}
-            style={{ aspectRatio: STRIP_ASPECTS[i % STRIP_ASPECTS.length] }}
-            className="h-44 shrink-0 overflow-hidden bg-white/5 sm:h-48 lg:h-56"
-          >
-            <img
-              src={image}
-              alt=""
-              loading="lazy"
-              className="h-full w-full object-cover opacity-85 transition-opacity duration-500 hover:opacity-100"
-            />
-          </div>
-        ))}
-      </div>
-    </div>
+    <DriftRow reverse={reverse} innerClassName="gap-px">
+      {track.map((image, i) => (
+        <div
+          key={i}
+          style={{ aspectRatio: STRIP_ASPECTS[i % STRIP_ASPECTS.length] }}
+          /* Phones keep the height they were given; a laptop and a desktop have the
+             room for a bigger frame, so the strip grows from tablet width up. */
+          className="h-44 shrink-0 overflow-hidden bg-white/5 sm:h-56 lg:h-72 xl:h-80"
+        >
+          <img
+            src={image}
+            alt=""
+            loading="lazy"
+            draggable={false}
+            className="h-full w-full object-cover opacity-85 transition-opacity duration-500 hover:opacity-100"
+          />
+        </div>
+      ))}
+    </DriftRow>
   );
 }

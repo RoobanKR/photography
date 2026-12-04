@@ -385,9 +385,10 @@ export const CATEGORIES: Category[] = [
       studio("album-spread-hall"),
       studio("wedding-rings"),
       studio("double-exposure"),
+      /* One wide frame and one close-up of this shoot. The other two frames of
+         it (half-saree-02, yellow-silk-01) sat right beside these as the same
+         face twice over, so they are out of the grid. */
       studio("half-saree-01"),
-      studio("half-saree-02"),
-      studio("yellow-silk-01"),
       studio("yellow-silk-02"),
       studio("girl-red-lehenga"),
       studio("maroon-gold-portrait"),

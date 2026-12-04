@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Hero from "@/components/website/Hero";
 import FilmStrip from "@/components/website/FilmStrip";
+import DriftRow from "@/components/website/DriftRow";
 import CtaBand from "@/components/website/CtaBand";
 import ReviewCard from "@/components/website/ReviewCard";
 import { CATEGORIES, COUNTERS, GOOGLE_REVIEW_URL, INTRO_IMAGE, MARQUEE, PORTFOLIO, REVIEWS, STORIES, STUDIO } from "@/components/website/content";
@@ -130,7 +131,9 @@ function CategoryBands() {
             </Reveal>
 
             <div className="mt-8 sm:mt-10">
-              <FilmStrip images={category.strip} reverse={i % 2 === 1} />
+              {/* The whole gallery drifts past here, not just the five-frame
+                  teaser the strip used to hold. */}
+              <FilmStrip images={category.gallery} reverse={i % 2 === 1} />
             </div>
 
             <div className="mt-8 text-center">
@@ -172,8 +175,8 @@ function Counters() {
 function ReviewsTeaser() {
   // Half the track must be wider than the screen for the loop to be seamless, so
   // the reviews are repeated before the track is doubled — same trick as FilmStrip.
-  const half = [...REVIEWS, ...REVIEWS];
-  const track = [...half, ...half];
+  const run = [...REVIEWS, ...REVIEWS];
+  const track = [...run, ...run];
 
   return (
     <section className="border-t border-white/10 bg-[#141414] py-16 text-white sm:py-24">
@@ -184,18 +187,16 @@ function ReviewsTeaser() {
         <LetterHeading text="What Families Say" className={`${display} mt-5 text-2xl text-white sm:text-4xl`} />
       </div>
 
-      {/* Full-bleed, so cards run off both edges rather than stopping at the gutter */}
-      <div className="mt-12 overflow-hidden">
-        {/* Reuses the photo strips' drift: same keyframes, hover-pause and
-            reduced-motion handling, just run a little quicker. */}
-        <div className="site-strip flex w-max items-stretch gap-5" style={{ animationDuration: "55s" }}>
-          {track.map((review, i) => (
-            <div key={i} className="w-[260px] shrink-0 sm:w-[300px]" aria-hidden={i >= REVIEWS.length}>
-              <ReviewCard review={review} />
-            </div>
-          ))}
-        </div>
-      </div>
+      {/* Full-bleed, so cards run off both edges rather than stopping at the gutter.
+          Same scroller as the photo strips, so a swipe carries on after the
+          finger leaves — just drifting a little quicker. */}
+      <DriftRow className="mt-12" innerClassName="items-stretch gap-5" speed={0.5}>
+        {track.map((review, i) => (
+          <div key={i} className="w-[260px] shrink-0 sm:w-[300px]" aria-hidden={i >= REVIEWS.length}>
+            <ReviewCard review={review} />
+          </div>
+        ))}
+      </DriftRow>
 
       <div className="mt-12 flex flex-col items-center justify-center gap-4 px-5 sm:flex-row">
         <Link href="/reviews" className={outlineButton}>
