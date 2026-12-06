@@ -34,6 +34,18 @@ const studioBig = (name: string) => `/studio/${name}-w2000.jpg`;
    a row instead. Add a name here only when an upright crop really does cut the
    subject out — every name costs a row, and a long list would turn a gallery
    into a stack of wide bands. */
+/* Where the subject of a photograph actually sits, for the few frames whose
+   middle is not the point. A card crops from the centre by default; Ishwarya
+   and Dinesh are on a bench at the foot of the bamboo, in the bottom third of
+   a tall frame, so a centre crop shows trees and the tops of their heads. The
+   value is a CSS object-position, and every card, grid cell and strip cell on
+   the site reads it. */
+const PHOTO_FOCUS: Record<string, string> = {
+  "couple-branches": "center bottom",
+};
+export const photoFocus = (src: string) =>
+  Object.entries(PHOTO_FOCUS).find(([name]) => src.includes(`/${name}-w`))?.[1];
+
 export const WIDE_PHOTOS = ["couple-stage-lights", "couple-banyan-glow"];
 export const isWidePhoto = (src: string) => WIDE_PHOTOS.some((name) => src.includes(`/${name}-w`));
 

@@ -1,4 +1,5 @@
 import DriftRow from "@/components/website/DriftRow";
+import { photoFocus } from "@/components/website/content";
 
 /* The base site's signature band: a full-bleed row of photos at one height,
    uneven widths and 1px gaps, drifting sideways on its own. Hold a finger on
@@ -32,6 +33,7 @@ export default function FilmStrip({ images, reverse = false }: { images: string[
             alt=""
             loading="lazy"
             draggable={false}
+            style={{ objectPosition: photoFocus(image) }}
             className="h-full w-full object-cover opacity-85 transition-opacity duration-500 hover:opacity-100"
           />
         </div>

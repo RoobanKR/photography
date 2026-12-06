@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { fullSize, isWidePhoto } from "@/components/website/content";
+import { fullSize, isWidePhoto, photoFocus } from "@/components/website/content";
 import { EASE } from "@/components/website/theme";
 
 /* A mosaic of photos that opens into a full-screen lightbox. Used by the
@@ -57,6 +57,7 @@ export default function PhotoGrid({
               src={src}
               alt={`${alt} — photo ${i + 1}`}
               loading="lazy"
+              style={{ objectPosition: photoFocus(src) }}
               className={`h-full w-full object-cover transition-all duration-[1.2s] ease-out group-hover:scale-110 group-hover:brightness-75 ${
                 isWidePhoto(src) ? "aspect-[3/2]" : `aspect-[3/4] ${i % 5 === 0 ? "md:aspect-auto" : ""}`
               }`}

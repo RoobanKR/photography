@@ -4,6 +4,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { animate, motion, useInView, useScroll, useTransform } from "framer-motion";
+import { photoFocus } from "@/components/website/content";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -103,7 +104,7 @@ export function RevealImage({
           src={src}
           alt={alt}
           loading="lazy"
-          style={{ y }}
+          style={{ y, objectPosition: photoFocus(src) }}
           className={`absolute inset-x-0 -top-[6%] h-[112%] w-full object-cover ${imgClassName}`}
         />
       </motion.div>
