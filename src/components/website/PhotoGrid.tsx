@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { fullSize } from "@/components/website/content";
+import { fullSize, isWidePhoto } from "@/components/website/content";
 import { EASE } from "@/components/website/theme";
 
 /* A mosaic of photos that opens into a full-screen lightbox. Used by the
@@ -35,14 +35,19 @@ export default function PhotoGrid({
 
   return (
     <>
-      <div className={`grid grid-cols-2 gap-2 sm:gap-3 ${columns === 3 ? "md:grid-cols-3" : ""}`}>
+      {/* Dense packing, so a full-width photo leaves no hole behind it. */}
+      <div
+        className={`grid grid-flow-row-dense grid-cols-2 gap-2 sm:gap-3 ${columns === 3 ? "md:grid-cols-3" : ""}`}
+      >
         {images.map((src, i) => (
           <motion.button
             key={`${src}-${i}`}
             onClick={() => setOpen(i)}
             /* The tall cell is a desktop idea: on a phone it throws the two columns
                out of step and leaves the last photo sitting alone. */
-            className={`group relative overflow-hidden ${i % 5 === 0 ? "md:row-span-2" : ""}`}
+            className={`group relative overflow-hidden ${
+              isWidePhoto(src) ? "col-span-2" : i % 5 === 0 ? "md:row-span-2" : ""
+            }`}
             initial={{ opacity: 0, scale: 0.94 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-60px" }}
@@ -52,8 +57,8 @@ export default function PhotoGrid({
               src={src}
               alt={`${alt} — photo ${i + 1}`}
               loading="lazy"
-              className={`aspect-[3/4] h-full w-full object-cover transition-all duration-[1.2s] ease-out group-hover:scale-110 group-hover:brightness-75 ${
-                i % 5 === 0 ? "md:aspect-auto" : ""
+              className={`h-full w-full object-cover transition-all duration-[1.2s] ease-out group-hover:scale-110 group-hover:brightness-75 ${
+                isWidePhoto(src) ? "aspect-[3/2]" : `aspect-[3/4] ${i % 5 === 0 ? "md:aspect-auto" : ""}`
               }`}
             />
             <span className="absolute inset-3 flex items-center justify-center border border-white/0 transition-all duration-700 group-hover:border-[#ffd645]/70">

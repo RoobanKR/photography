@@ -28,6 +28,15 @@ const studioBig = (name: string) => `/studio/${name}-w2000.jpg`;
 /* The lightbox opens the large copy. Unsplash carries the width in the query
    string, the studio's own files carry it in the file name — this covers both,
    and hands back anything else untouched. */
+/* Photographs a grid must not crop upright. These two put the couple at the far
+   left and the far right of the frame, so the usual 3:4 cell would cut both of
+   them out and leave the empty middle. In the grid they take the whole width of
+   a row instead. Add a name here only when an upright crop really does cut the
+   subject out — every name costs a row, and a long list would turn a gallery
+   into a stack of wide bands. */
+export const WIDE_PHOTOS = ["couple-stage-lights", "couple-banyan-glow"];
+export const isWidePhoto = (src: string) => WIDE_PHOTOS.some((name) => src.includes(`/${name}-w`));
+
 export const fullSize = (src: string) =>
   src.includes("w=900") ? src.replace("w=900", "w=2000") : src.replace("-w900.jpg", "-w2000.jpg");
 
@@ -143,10 +152,10 @@ export const INTRO_IMAGE = studio("couple-window-01");
 /* Four different shoots, deliberately: the green-doorway pair were two frames of
    the same couple at the same wall, which read as the photo repeated twice. */
 export const STORIES = [
-  { names: "Anu & Karthik", place: "Wedding · Madurai", image: studio("couple-gold-saree") },
-  { names: "Divya & Rahul", place: "Pre-wedding · Ooty", image: studio("couple-branches") },
-  { names: "Meera & Arun", place: "Wedding · Chennai", image: studio("couple-seated") },
-  { names: "Kavya & Vikram", place: "Reception · Coimbatore", image: studio("couple-yellow-laugh") },
+  { names: "Nikitha & Prabhu", place: "Wedding · Madurai", image: studio("couple-gold-saree") },
+  { names: "Ishwarya & Dinesh", place: "Pre-wedding · Ooty", image: studio("couple-branches") },
+  { names: "Hussain & Sherin", place: "Wedding · Chennai", image: studio("couple-seated") },
+  { names: "Akash & Nani", place: "Reception · Coimbatore", image: studio("couple-yellow-laugh") },
 ];
 
 // Shown as big faded numbers that count up. Replace with the studio's real figures.
@@ -216,7 +225,17 @@ export const CATEGORIES: Category[] = [
       studio("bride-smile"),
       studio("couple-gold-saree"),
     ],
+    /* The three newest frames lead, the two wide ones at the top so the grid
+       keeps them in that order rather than filling the row beside them with a
+       later photo. bride-mono came out: it was the second of
+       two near-identical mono frames of the same bride (bride-eyes is the
+       other), and the count has to stay even so the phone's two columns never
+       strand a photo on its own. The two landscape frames take a whole row
+       each, so neither loses its edges. */
     gallery: [
+      studio("couple-stage-lights"),
+      studio("couple-banyan-glow"),
+      studio("bride-garland-roses"),
       studio("thali-moment"),
       studio("bride-jasmine"),
       studio("couple-garlands"),
@@ -225,7 +244,6 @@ export const CATEGORIES: Category[] = [
       studio("bride-resting"),
       studio("bride-pink-diamond"),
       studio("bride-eyes"),
-      studio("bride-mono"),
       studio("groom-tie"),
       studio("bridal-jewellery"),
       studio("bride-green-silk"),
